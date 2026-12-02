@@ -1,0 +1,2674 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Trinkprotokoll - Baby Tagebuch</title>
+    <style>
+        /* ==========================================================================
+           1. DESIGN TOKENS & BASIS-STYLES (Teddybär- & Pastell-Stil)
+           ========================================================================== */
+        :root {
+            --cream: #FFFDF9;
+            --white: #FFFFFF;
+            --blush-50: #FDF6F6;
+            --blush-100: #F9E6E6;
+            --blush-200: #F3D1D1;
+            --blush-300: #E8B4B8;
+            --blush-400: #D8969B;
+            --blush-500: #C4787E;
+
+            --teddy-50: #FAF6F2;
+            --teddy-100: #F0E4D7;
+            --teddy-200: #DFC7B0;
+            --teddy-300: #C8A485;
+            --teddy-400: #A9805E;
+            --teddy-600: #6D4C3D;
+            --teddy-800: #4A352E;
+            --teddy-900: #362621;
+
+            --green-100: #E6F4EA;
+            --green-700: #1E7E34;
+            --amber-100: #FEF3C7;
+            --amber-800: #92400E;
+            --blue-100: #E0F2FE;
+            --blue-700: #0369A1;
+            --red-100: #FEE2E2;
+            --red-700: #B91C1C;
+
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-script: "Snell Roundhand", "Brush Script MT", "Apple Chancery", "Comic Sans MS", cursive;
+            --shadow-sm: 0 2px 6px rgba(74, 53, 46, 0.06);
+            --shadow-md: 0 6px 16px rgba(74, 53, 46, 0.09);
+            --shadow-lg: 0 12px 28px rgba(74, 53, 46, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 12px;
+            font-family: var(--font-sans);
+            color: var(--teddy-800);
+            background-color: var(--cream);
+            background-image:
+                radial-gradient(var(--blush-200) 1.2px, transparent 1.2px),
+                radial-gradient(var(--teddy-200) 1.2px, var(--cream) 1.2px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.45;
+        }
+
+        @media (min-width: 640px) {
+            body {
+                padding: 24px;
+            }
+        }
+
+        button, input, select {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        button:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        button:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        /* ==========================================================================
+           2. HAUPTCONTAINER & HEADER (TEDDYBÄR & BABYFLASCHE)
+           ========================================================================== */
+        .app-shell {
+            width: 100%;
+            max-width: 780px;
+            background: var(--cream);
+            border: 2px solid var(--teddy-300);
+            border-radius: 28px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        .app-header {
+            background: linear-gradient(180deg, var(--blush-50) 0%, var(--cream) 100%);
+            padding: 18px 16px 14px;
+            border-bottom: 1.5px solid var(--blush-200);
+        }
+
+        @media (min-width: 640px) {
+            .app-header {
+                padding: 22px 28px 16px;
+            }
+        }
+
+        .hearts-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 22px;
+            margin-bottom: 6px;
+            opacity: 0.85;
+        }
+
+        .hero-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        .hero-illustration {
+            width: 68px;
+            height: 68px;
+            flex-shrink: 0;
+        }
+
+        @media (min-width: 640px) {
+            .hero-illustration {
+                width: 86px;
+                height: 86px;
+            }
+        }
+
+        .hero-title-wrap {
+            text-align: center;
+            flex: 1;
+        }
+
+        .hero-title {
+            margin: 0;
+            font-family: var(--font-script);
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--teddy-800);
+            line-height: 1.1;
+            letter-spacing: 0.5px;
+        }
+
+        @media (min-width: 640px) {
+            .hero-title {
+                font-size: 3.1rem;
+            }
+        }
+
+        .hero-flourish {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 4px;
+            color: var(--teddy-800);
+        }
+
+        /* Status- & Werkzeugleiste im Header */
+        .header-toolbar {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--blush-100);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .storage-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 5px 11px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+        }
+
+        .storage-badge.local {
+            background: var(--green-100);
+            color: var(--green-700);
+            border-color: #B7E1C4;
+        }
+
+        .storage-badge.memory {
+            background: var(--amber-100);
+            color: var(--amber-800);
+            border-color: #FCD34D;
+        }
+
+        .storage-badge.cloud-connected {
+            background: var(--blue-100);
+            color: var(--blue-700);
+            border-color: #7DD3FC;
+        }
+
+        .storage-badge.cloud-syncing {
+            background: var(--amber-100);
+            color: var(--amber-800);
+            border-color: #FCD34D;
+        }
+
+        .storage-badge.cloud-error {
+            background: var(--red-100);
+            color: var(--red-700);
+            border-color: #FCA5A5;
+        }
+
+        .goal-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--teddy-600);
+            background: var(--white);
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--teddy-200);
+        }
+
+        .goal-input {
+            width: 62px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.82rem;
+            color: var(--teddy-900);
+            background: var(--blush-50);
+            border: 1px solid var(--blush-200);
+            border-radius: 8px;
+            padding: 2px 4px;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 6px 11px;
+            border-radius: 999px;
+            background: var(--white);
+            color: var(--teddy-800);
+            border: 1px solid var(--teddy-200);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .pill-btn:hover {
+            background: var(--teddy-50);
+        }
+
+        .pill-btn.accent {
+            background: var(--blush-100);
+            border-color: var(--blush-300);
+        }
+
+        .pill-btn.accent:hover {
+            background: var(--blush-200);
+        }
+
+        .pill-btn.cloud {
+            background: var(--blue-100);
+            color: var(--blue-700);
+            border-color: #7DD3FC;
+        }
+
+        .pill-btn.cloud:hover {
+            background: #BAE6FD;
+        }
+
+        /* ==========================================================================
+           3. TAGES-NAVIGATION (STRIKT GETRENNTE TAGE)
+           ========================================================================== */
+        .day-nav {
+            background: var(--teddy-50);
+            border-bottom: 2px solid var(--teddy-200);
+            padding: 12px 14px;
+        }
+
+        @media (min-width: 640px) {
+            .day-nav {
+                padding: 14px 24px;
+            }
+        }
+
+        .day-switcher-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .nav-step-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 12px;
+            border-radius: 14px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: var(--white);
+            border: 1px solid var(--teddy-200);
+            color: var(--teddy-800);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-step-btn:hover:not(:disabled) {
+            background: var(--blush-100);
+        }
+
+        .nav-current-box {
+            text-align: center;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .nav-current-label {
+            display: block;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-weight: 800;
+            color: var(--blush-500);
+        }
+
+        .nav-current-title {
+            display: block;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--teddy-900);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .new-day-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 12px;
+            border-radius: 14px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: var(--blush-400);
+            color: var(--white);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .new-day-btn:hover {
+            background: var(--blush-500);
+        }
+
+        .day-tabs-scroll {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 2px 0 4px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .day-tab {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 13px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: var(--white);
+            color: var(--teddy-800);
+            border: 1.5px solid var(--teddy-200);
+        }
+
+        .day-tab:hover {
+            background: var(--blush-100);
+        }
+
+        .day-tab.active {
+            background: var(--teddy-800);
+            color: var(--cream);
+            border-color: var(--teddy-800);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .day-tab-ml {
+            padding: 2px 7px;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            background: var(--blush-100);
+            color: var(--teddy-900);
+        }
+
+        .day-tab.active .day-tab-ml {
+            background: var(--blush-400);
+            color: var(--white);
+        }
+
+        /* ==========================================================================
+           4. TAGES-BILANZ (LIVE-BERECHNUNG)
+           ========================================================================== */
+        .summary-section {
+            padding: 16px;
+            background: linear-gradient(135deg, var(--blush-100) 0%, var(--cream) 55%, var(--teddy-50) 100%);
+            border-bottom: 1.5px solid var(--teddy-200);
+        }
+
+        @media (min-width: 640px) {
+            .summary-section {
+                padding: 20px 24px;
+            }
+        }
+
+        .summary-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--blush-500);
+            background: var(--white);
+            padding: 3px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--blush-200);
+        }
+
+        .summary-heading {
+            margin: 6px 0 12px;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--teddy-900);
+        }
+
+        .summary-heading span {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--teddy-600);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 12px;
+            }
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 12px 10px;
+            border-radius: 18px;
+            border: 1.5px solid var(--teddy-200);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+
+        .stat-card.highlight {
+            border: 2px solid var(--blush-300);
+            background: linear-gradient(180deg, var(--white) 0%, var(--blush-50) 100%);
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--teddy-600);
+        }
+
+        .stat-card.highlight .stat-label {
+            color: var(--blush-500);
+        }
+
+        .stat-value {
+            display: block;
+            margin-top: 3px;
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--teddy-900);
+        }
+
+        .stat-value small {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--teddy-600);
+        }
+
+        .goal-progress-card {
+            margin-top: 12px;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 10px 12px;
+            border-radius: 16px;
+            border: 1px solid var(--blush-200);
+        }
+
+        .goal-progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--teddy-800);
+            margin-bottom: 6px;
+        }
+
+        .goal-track {
+            width: 100%;
+            height: 10px;
+            background: var(--teddy-50);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid var(--blush-200);
+        }
+
+        .goal-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--blush-300), var(--blush-500));
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        /* ==========================================================================
+           5. EINGABEBEREICH (KEIN FORM-SUBMIT / KEIN NEULADEN)
+           ========================================================================== */
+        .entry-section {
+            padding: 16px;
+            background: var(--blush-50);
+            border-bottom: 2px solid var(--teddy-200);
+        }
+
+        @media (min-width: 640px) {
+            .entry-section {
+                padding: 20px 24px;
+            }
+        }
+
+        .entry-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .entry-title {
+            margin: 0;
+            font-family: var(--font-script);
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--teddy-800);
+        }
+
+        .cancel-edit-btn {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--blush-500);
+            text-decoration: underline;
+            padding: 4px 8px;
+        }
+
+        .inputs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .inputs-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 12px;
+            }
+        }
+
+        .field-box {
+            background: var(--white);
+            padding: 10px 12px;
+            border-radius: 16px;
+            border: 1.5px solid var(--teddy-200);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .field-box.primary {
+            border-color: var(--blush-300);
+            box-shadow: 0 0 0 3px var(--blush-100);
+        }
+
+        .field-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: var(--teddy-600);
+            margin-bottom: 4px;
+        }
+
+        .field-box.primary .field-label {
+            color: var(--blush-500);
+        }
+
+        .field-input-row {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .field-input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--teddy-900);
+            outline: none;
+            padding: 2px 0;
+        }
+
+        .field-box.primary .field-input {
+            font-size: 1.05rem;
+        }
+
+        .unit-select {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--teddy-800);
+            background: var(--teddy-100);
+            border: none;
+            border-radius: 6px;
+            padding: 2px 5px;
+            outline: none;
+        }
+
+        .quick-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .quick-pills {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .quick-label {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--teddy-600);
+        }
+
+        .quick-btn {
+            padding: 5px 10px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            background: var(--white);
+            color: var(--teddy-800);
+            border: 1.5px solid var(--blush-300);
+            border-radius: 12px;
+        }
+
+        .quick-btn:hover {
+            background: var(--blush-200);
+        }
+
+        .type-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .type-select {
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: var(--white);
+            color: var(--teddy-800);
+            border: 1.5px solid var(--teddy-200);
+            border-radius: 12px;
+            padding: 6px 10px;
+            outline: none;
+        }
+
+        .save-btn {
+            margin-top: 14px;
+            width: 100%;
+            padding: 13px 20px;
+            border-radius: 18px;
+            background: linear-gradient(90deg, var(--blush-400) 0%, var(--teddy-400) 100%);
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 800;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .save-btn:hover {
+            background: linear-gradient(90deg, var(--blush-500) 0%, var(--teddy-600) 100%);
+        }
+
+        /* ==========================================================================
+           6. PROTOKOLL-TABELLE IM STIL DER VORLAGE
+           ========================================================================== */
+        .table-section {
+            padding: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .table-section {
+                padding: 20px 24px;
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 32px 16px;
+            background: var(--teddy-50);
+            border: 2px dashed var(--teddy-200);
+            border-radius: 22px;
+        }
+
+        .empty-state-icon {
+            font-size: 2.2rem;
+            margin-bottom: 6px;
+        }
+
+        .empty-state-title {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--teddy-900);
+        }
+
+        .empty-state-text {
+            margin: 6px 0 0;
+            font-size: 0.82rem;
+            color: var(--teddy-600);
+        }
+
+        .protocol-sheet {
+            border: 2px solid var(--teddy-300);
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--white);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .sheet-head,
+        .sheet-row {
+            display: grid;
+            grid-template-columns: 1.05fr 0.85fr 1.15fr 1.25fr;
+            align-items: center;
+        }
+
+        .sheet-head {
+            background: var(--blush-100);
+            border-bottom: 2px solid var(--teddy-300);
+            padding: 10px 12px;
+            font-family: var(--font-script);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--teddy-900);
+        }
+
+        @media (min-width: 640px) {
+            .sheet-head {
+                font-size: 1.45rem;
+                padding: 10px 16px;
+            }
+        }
+
+        .sheet-head-cell {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .sheet-head-cell.end {
+            justify-content: space-between;
+        }
+
+        .sheet-row {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--teddy-200);
+            font-size: 0.84rem;
+        }
+
+        @media (min-width: 640px) {
+            .sheet-row {
+                padding: 11px 16px;
+                font-size: 0.9rem;
+            }
+        }
+
+        .sheet-row:last-child {
+            border-bottom: none;
+        }
+
+        .sheet-row:hover {
+            background: var(--blush-50);
+        }
+
+        .cell-date {
+            font-weight: 600;
+            color: var(--teddy-600);
+            padding-right: 6px;
+            border-right: 1px solid var(--teddy-100);
+        }
+
+        .cell-time {
+            font-weight: 800;
+            color: var(--teddy-900);
+            padding: 0 8px;
+            border-right: 1px solid var(--teddy-100);
+        }
+
+        .cell-bottle {
+            padding: 0 8px;
+            border-right: 1px solid var(--teddy-100);
+        }
+
+        .ml-pill {
+            display: inline-block;
+            font-weight: 800;
+            color: var(--teddy-900);
+            background: var(--blush-100);
+            border: 1px solid var(--blush-200);
+            padding: 2px 8px;
+            border-radius: 9px;
+        }
+
+        .type-sub {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--teddy-600);
+            margin-top: 2px;
+        }
+
+        .cell-weight {
+            padding-left: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            font-weight: 700;
+            color: var(--teddy-800);
+        }
+
+        .row-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .icon-btn {
+            padding: 5px 6px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .icon-btn:hover {
+            background: var(--teddy-100);
+        }
+
+        .sheet-footer {
+            background: var(--teddy-50);
+            border-top: 2px solid var(--teddy-300);
+            padding: 10px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--teddy-800);
+        }
+
+        .sheet-total-badge {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--blush-500);
+            background: var(--white);
+            border: 1.5px solid var(--blush-300);
+            padding: 3px 12px;
+            border-radius: 12px;
+        }
+
+        /* ==========================================================================
+           7. ÜBERSICHT ALLER TAGE & FOOTER
+           ========================================================================== */
+        .overview-section {
+            padding: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .overview-section {
+                padding: 20px 24px;
+            }
+        }
+
+        .overview-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .overview-card {
+            background: var(--white);
+            border: 2px solid var(--teddy-200);
+            border-radius: 18px;
+            padding: 14px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .overview-card.selected {
+            border-color: var(--blush-400);
+        }
+
+        .overview-card:hover {
+            background: var(--blush-50);
+        }
+
+        .app-footer {
+            padding: 18px 16px;
+            background: linear-gradient(0deg, var(--blush-50) 0%, var(--cream) 100%);
+            border-top: 1px solid var(--blush-100);
+            text-align: center;
+        }
+
+        .footer-hearts {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: var(--teddy-800);
+        }
+
+        .footer-note {
+            margin: 8px 0 0;
+            font-size: 0.74rem;
+            color: var(--teddy-600);
+        }
+
+        /* ==========================================================================
+           8. MODAL & TOAST BENACHRICHTIGUNG
+           ========================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(54, 38, 33, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 100;
+        }
+
+        .modal-card {
+            background: var(--cream);
+            border: 2px solid var(--teddy-300);
+            border-radius: 24px;
+            padding: 22px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .firebase-form-group {
+            text-align: left;
+            margin-top: 12px;
+        }
+
+        .firebase-label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--teddy-800);
+            margin-bottom: 4px;
+        }
+
+        .firebase-input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1.5px solid var(--teddy-300);
+            background: var(--white);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--teddy-900);
+            outline: none;
+        }
+
+        .firebase-input:focus {
+            border-color: var(--blush-500);
+            box-shadow: 0 0 0 3px var(--blush-100);
+        }
+
+        .firebase-hint {
+            font-size: 0.72rem;
+            color: var(--teddy-600);
+            margin-top: 4px;
+            line-height: 1.35;
+        }
+
+        .firebase-status-box {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 0.86rem;
+            font-weight: 800;
+        }
+
+        .modal-btn.cancel {
+            background: var(--teddy-100);
+            color: var(--teddy-800);
+        }
+
+        .modal-btn.danger {
+            background: var(--blush-500);
+            color: var(--white);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(14px);
+            background: var(--teddy-900);
+            color: var(--cream);
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 200;
+            white-space: nowrap;
+        }
+
+        .toast.visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media print {
+            body {
+                background: #fff !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .app-shell {
+                border: none !important;
+                box-shadow: none !important;
+                max-width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="app-shell">
+        <!-- HEADER IM TEDDYBÄR- & PASTELL-STIL -->
+        <header class="app-header">
+            <div class="hearts-row" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#E8B4B8"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#C8A485"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#E8B4B8"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#C8A485"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#E8B4B8"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+
+            <div class="hero-banner">
+                <!-- Teddybär mit Schleife & Fläschchen SVG -->
+                <svg class="hero-illustration" viewBox="0 0 120 120" aria-hidden="true">
+                    <!-- Ohren -->
+                    <circle cx="34" cy="30" r="14" fill="#DFC7B0" stroke="#6D4C3D" stroke-width="2.5"/>
+                    <circle cx="34" cy="30" r="7" fill="#F3D1D1"/>
+                    <circle cx="82" cy="30" r="14" fill="#DFC7B0" stroke="#6D4C3D" stroke-width="2.5"/>
+                    <circle cx="82" cy="30" r="7" fill="#F3D1D1"/>
+                    <!-- Kopf -->
+                    <ellipse cx="58" cy="50" rx="30" ry="26" fill="#E8D2BD" stroke="#6D4C3D" stroke-width="2.5"/>
+                    <!-- Schleife -->
+                    <path d="M32 22 C22 14, 20 30, 32 26 C40 34, 46 20, 34 22 Z" fill="#F9E6E6" stroke="#6D4C3D" stroke-width="2"/>
+                    <circle cx="33" cy="24" r="3" fill="#E8B4B8" stroke="#6D4C3D" stroke-width="1.5"/>
+                    <!-- Augen & Schnauze -->
+                    <path d="M44 45 Q47 41 50 45" fill="none" stroke="#4A352E" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M66 45 Q69 41 72 45" fill="none" stroke="#4A352E" stroke-width="2.2" stroke-linecap="round"/>
+                    <ellipse cx="58" cy="56" rx="11" ry="8.5" fill="#FFFDF9"/>
+                    <ellipse cx="58" cy="53" rx="4.5" ry="3.2" fill="#4A352E"/>
+                    <path d="M58 56 L58 60 M53 60 Q58 64 63 60" fill="none" stroke="#4A352E" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Körper & Pfoten -->
+                    <ellipse cx="58" cy="92" rx="26" ry="22" fill="#DFC7B0" stroke="#6D4C3D" stroke-width="2.5"/>
+                    <circle cx="32" cy="102" r="10" fill="#E8D2BD" stroke="#6D4C3D" stroke-width="2.2"/>
+                    <circle cx="84" cy="102" r="10" fill="#E8D2BD" stroke="#6D4C3D" stroke-width="2.2"/>
+                    <!-- Kleines Fläschchen in den Pfoten -->
+                    <rect x="49" y="75" width="18" height="26" rx="6" fill="#FFFFFF" stroke="#6D4C3D" stroke-width="2"/>
+                    <rect x="48" y="71" width="20" height="5" rx="2.5" fill="#F3D1D1" stroke="#6D4C3D" stroke-width="1.8"/>
+                    <path d="M54 71 Q58 62 62 71" fill="#DFC7B0" stroke="#6D4C3D" stroke-width="1.8"/>
+                    <path d="M58 92 l-3.5-3.2 C52 86.5 54 83.5 56.5 85.5 L58 87 l1.5-1.5 C62 83.5 64 86.5 61.5 88.8 Z" fill="#E8B4B8"/>
+                </svg>
+
+                <div class="hero-title-wrap">
+                    <h1 class="hero-title">Trinkprotokoll</h1>
+                    <div class="hero-flourish" aria-hidden="true">
+                        <svg width="64" height="14" viewBox="0 0 80 14" fill="none">
+                            <path d="M2 10 C 24 2, 54 14, 78 6" stroke="#4A352E" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A352E" stroke-width="2">
+                            <path d="M12 20.5 C12 20.5 3 14.5 3 8.5 C3 5.5 5.5 3.5 8 3.5 C9.8 3.5 11.3 4.6 12 6 C12.7 4.6 14.2 3.5 16 3.5 C18.5 3.5 21 5.5 21 8.5 C21 14.5 12 20.5 12 20.5 Z"/>
+                        </svg>
+                        <svg width="64" height="14" viewBox="0 0 80 14" fill="none">
+                            <path d="M2 6 C 26 14, 56 2, 78 10" stroke="#4A352E" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Babyflasche rechts SVG -->
+                <svg class="hero-illustration" viewBox="0 0 120 120" aria-hidden="true">
+                    <g transform="rotate(14 60 60)">
+                        <!-- Sauger -->
+                        <path d="M51 28 C51 14, 69 14, 69 28 Z" fill="#DFC7B0" stroke="#6D4C3D" stroke-width="2.3"/>
+                        <!-- Ring -->
+                        <rect x="44" y="28" width="32" height="10" rx="5" fill="#F3D1D1" stroke="#6D4C3D" stroke-width="2.3"/>
+                        <!-- Flaschenkörper -->
+                        <rect x="42" y="38" width="36" height="62" rx="12" fill="#FFFFFF" stroke="#6D4C3D" stroke-width="2.5"/>
+                        <!-- Milchfüllung -->
+                        <path d="M44 62 L76 62 L76 88 C76 94 72 98 66 98 L54 98 C48 98 44 94 44 88 Z" fill="#FAF6F2"/>
+                        <!-- Herz auf Flasche -->
+                        <path d="M60 76 l-6-5.5 C49.5 66.5 52.5 61.5 57.5 65 L60 67.5 l2.5-2.5 C67.5 61.5 70.5 66.5 66 70.5 Z" fill="#E8B4B8"/>
+                        <!-- Skala -->
+                        <line x1="68" y1="48" x2="74" y2="48" stroke="#A9805E" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="70" y1="56" x2="74" y2="56" stroke="#A9805E" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="68" y1="64" x2="74" y2="64" stroke="#A9805E" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="70" y1="72" x2="74" y2="72" stroke="#A9805E" stroke-width="2" stroke-linecap="round"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- STATUS-BADGE, TAGESZIEL & BACKUP-WERKZEUGE -->
+            <div class="header-toolbar no-print">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                    <button type="button" id="storageBadge" class="storage-badge local" onclick="openFirebaseModal()" title="Klicken für Cloud-Sync Einstellungen">
+                        ● Lokal gespeichert
+                    </button>
+                    <div class="goal-box">
+                        <span>🎯 Tagesziel:</span>
+                        <input type="number" id="dailyGoalInput" class="goal-input" min="0" step="50" placeholder="750" title="Optionales Tagesziel in ml">
+                        <span>ml</span>
+                    </div>
+                </div>
+
+                <div class="toolbar-actions">
+                    <button type="button" id="firebaseBtn" class="pill-btn cloud" onclick="openFirebaseModal()" title="Mit Firebase Realtime Database verbinden">
+                        <span>☁️ Firebase</span>
+                    </button>
+                    <button type="button" id="toggleOverviewBtn" class="pill-btn accent" onclick="toggleOverviewMode()">
+                        <span id="overviewBtnIcon">📊</span>
+                        <span id="overviewBtnText">Alle Tage</span>
+                    </button>
+                    <button type="button" class="pill-btn" onclick="exportBackupJSON()" title="Komplettes Backup als JSON-Datei sichern">
+                        <span>💾 Backup</span>
+                    </button>
+                    <button type="button" class="pill-btn" onclick="triggerImportJSON()" title="JSON-Backup wiederherstellen">
+                        <span>📂 Laden</span>
+                    </button>
+                    <input type="file" id="importJsonInput" class="sr-only" accept=".json,application/json" onchange="handleImportJSON(event)">
+                    <button type="button" class="pill-btn" onclick="exportCSV()" title="Aktuellen Tag als CSV-Tabelle speichern">
+                        <span>📥 CSV</span>
+                    </button>
+                    <button type="button" class="pill-btn" onclick="window.print()" title="Drucken">
+                        <span>🖨️</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- TAGES-NAVIGATION (STRIKT GETRENNTE KATEGORIEN PRO TAG) -->
+        <nav id="dayNavigationBar" class="day-nav no-print" aria-label="Tagesauswahl">
+            <div class="day-switcher-row">
+                <button type="button" id="prevDayBtn" class="nav-step-btn" onclick="navigateDay(-1)">
+                    <span>◀</span>
+                    <span>Zurück</span>
+                </button>
+
+                <div class="nav-current-box">
+                    <span class="nav-current-label">Ausgewählter Tag</span>
+                    <span id="navCurrentDayTitle" class="nav-current-title">Heute</span>
+                </div>
+
+                <div style="display:flex; align-items:center; gap:6px;">
+                    <button type="button" id="nextDayBtn" class="nav-step-btn" onclick="navigateDay(1)">
+                        <span>Vor</span>
+                        <span>▶</span>
+                    </button>
+                    <button type="button" class="new-day-btn" onclick="openNewDayPicker()" title="Beliebigen Tag anlegen oder öffnen">
+                        <span>+ Neuer Tag</span>
+                    </button>
+                    <input type="date" id="newDayPickerInput" class="sr-only" onchange="handleNewDaySelected(this.value)" aria-label="Datum wählen">
+                </div>
+            </div>
+
+            <div id="dayTabsList" class="day-tabs-scroll">
+                <!-- Tages-Tabs werden dynamisch eingefügt -->
+            </div>
+        </nav>
+
+        <!-- EINZELTAG-ANSICHT (IMMER NUR DER GEWÄHLTE TAG) -->
+        <div id="singleDayView">
+            <!-- Live-Tagesbilanz -->
+            <section id="selectedDaySummary" class="summary-section" aria-live="polite">
+                <!-- Wird dynamisch gerendert -->
+            </section>
+
+            <!-- Eingabebereich (ohne Form-Submit-Neuladen, alle Buttons type="button") -->
+            <section class="entry-section no-print">
+                <div id="entryFormContainer">
+                    <input type="hidden" id="editEntryId" value="">
+
+                    <div class="entry-header">
+                        <h2 id="formTitle" class="entry-title">♡ Flasche für Heute eintragen</h2>
+                        <button type="button" id="cancelEditBtn" class="cancel-edit-btn hidden" onclick="resetForm()">
+                            Abbrechen
+                        </button>
+                    </div>
+
+                    <div class="inputs-grid">
+                        <!-- 1. Datum -->
+                        <div class="field-box">
+                            <label for="dateInput" class="field-label"><span>📅 Datum</span></label>
+                            <div class="field-input-row">
+                                <input type="date" id="dateInput" class="field-input" onchange="handleFormDateChange(this.value)">
+                            </div>
+                        </div>
+
+                        <!-- 2. Uhrzeit -->
+                        <div class="field-box">
+                            <label for="timeInput" class="field-label">
+                                <span>⏰ Uhrzeit</span>
+                                <button type="button" onclick="setNowTime()" style="font-size:0.68rem; color:#C4787E; font-weight:800;">Jetzt</button>
+                            </label>
+                            <div class="field-input-row">
+                                <input type="time" id="timeInput" class="field-input">
+                            </div>
+                        </div>
+
+                        <!-- 3. Flasche (ml) -->
+                        <div class="field-box primary">
+                            <label for="amountInput" class="field-label"><span>🍼 Flasche (ml) *</span></label>
+                            <div class="field-input-row">
+                                <input type="number" id="amountInput" class="field-input" min="1" max="2500" step="1" inputmode="numeric" placeholder="z. B. 120">
+                                <span style="font-size:0.75rem; font-weight:800; color:#A9805E;">ml</span>
+                            </div>
+                        </div>
+
+                        <!-- 4. Gewicht (optional) -->
+                        <div class="field-box">
+                            <div class="field-label">
+                                <label for="weightInput">⚖️ Gewicht</label>
+                                <select id="weightUnitInput" class="unit-select" aria-label="Gewichtseinheit">
+                                    <option value="g">g</option>
+                                    <option value="kg">kg</option>
+                                </select>
+                            </div>
+                            <div class="field-input-row">
+                                <input type="number" id="weightInput" class="field-input" min="0.1" max="30000" step="any" inputmode="decimal" placeholder="optional">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Schnelltasten & Flascheninhalt -->
+                    <div class="quick-bar">
+                        <div class="quick-pills">
+                            <span class="quick-label">Schnell:</span>
+                            <button type="button" class="quick-btn" onclick="addQuickAmount(10)">+10 ml</button>
+                            <button type="button" class="quick-btn" onclick="addQuickAmount(30)">+30 ml</button>
+                            <button type="button" class="quick-btn" onclick="addQuickAmount(50)">+50 ml</button>
+                            <button type="button" class="quick-btn" onclick="addQuickAmount(100)">+100 ml</button>
+                            <button type="button" class="quick-btn" onclick="clearAmountInput()" title="Menge leeren">↺</button>
+                        </div>
+
+                        <div class="type-wrap">
+                            <label for="typeInput" class="quick-label">Inhalt:</label>
+                            <select id="typeInput" class="type-select">
+                                <option value="Pre-Nahrung">🍼 Pre-Nahrung</option>
+                                <option value="Muttermilch">🤱 Muttermilch</option>
+                                <option value="Folgemilch">🥛 Folgemilch</option>
+                                <option value="Tee / Wasser">💧 Tee / Wasser</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="button" id="submitBtn" class="save-btn" onclick="saveEntryAction()">
+                        <span>♡</span>
+                        <span id="submitBtnText">Eintrag hinzufügen</span>
+                        <span>♡</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Protokoll-Tabelle für den ausgewählten Tag -->
+            <section id="singleDayTableContainer" class="table-section">
+                <!-- Wird dynamisch gerendert -->
+            </section>
+        </div>
+
+        <!-- ALLE TAGE ÜBERSICHT (VERGLEICH) -->
+        <section id="allDaysOverviewSection" class="overview-section hidden">
+            <!-- Wird dynamisch gerendert -->
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <div class="footer-hearts" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#C8A485"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#E8B4B8"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <svg width="64" height="14" viewBox="0 0 80 14" fill="none">
+                    <path d="M2 10 C 24 2, 54 14, 78 6" stroke="#4A352E" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A352E" stroke-width="2">
+                    <path d="M12 20.5 C12 20.5 3 14.5 3 8.5 C3 5.5 5.5 3.5 8 3.5 C9.8 3.5 11.3 4.6 12 6 C12.7 4.6 14.2 3.5 16 3.5 C18.5 3.5 21 5.5 21 8.5 C21 14.5 12 20.5 12 20.5 Z"/>
+                </svg>
+                <svg width="64" height="14" viewBox="0 0 80 14" fill="none">
+                    <path d="M2 6 C 26 14, 56 2, 78 10" stroke="#4A352E" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#E8B4B8"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#C8A485"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <p class="footer-note no-print">Tipp: Mit „💾 Backup“ kannst du jederzeit eine Sicherungsdatei auf dein Gerät laden.</p>
+        </footer>
+    </main>
+
+    <!-- LÖSCH-BESTÄTIGUNGSMODAL -->
+    <div id="deleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+        <div class="modal-card">
+            <div style="font-size:2rem;">🧸</div>
+            <h3 id="deleteModalTitle" style="margin:8px 0 6px; font-size:1.1rem; font-weight:800;">Eintrag wirklich löschen?</h3>
+            <p style="margin:0; font-size:0.84rem; color:#6D4C3D;">Der Eintrag wird entfernt und die Tagesmenge sofort neu berechnet.</p>
+            <div class="modal-actions">
+                <button type="button" class="modal-btn cancel" onclick="closeDeleteModal()">Behalten</button>
+                <button type="button" id="confirmDeleteBtn" class="modal-btn danger" onclick="confirmDeleteEntry()">Löschen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FIREBASE REALTIME DATABASE KONFIGURATIONS-MODAL -->
+    <div id="firebaseModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="firebaseModalTitle">
+        <div class="modal-card">
+            <div style="font-size:2rem;">☁️🍼</div>
+            <h3 id="firebaseModalTitle" style="margin:6px 0 4px; font-size:1.15rem; font-weight:800; color:#362621;">Firebase Cloud-Sync</h3>
+            <p style="margin:0; font-size:0.8rem; color:#6D4C3D;">
+                Verbinde deine Firebase Realtime Database, um alle Tage und Flaschen in Echtzeit zwischen mehreren Geräten (z. B. Mama &amp; Papa) zu synchronisieren.
+            </p>
+
+            <div class="firebase-form-group">
+                <label for="firebaseUrlInput" class="firebase-label">Firebase Realtime Database URL *</label>
+                <div style="display:flex; gap:6px;">
+                    <input type="url" id="firebaseUrlInput" class="firebase-input" placeholder="https://dein-projekt-default-rtdb.europe-west1.firebasedatabase.app">
+                    <button type="button" class="pill-btn" onclick="copyFirebaseConfigLink()" title="URL & Familien-Code kopieren" style="flex-shrink:0;">📋</button>
+                </div>
+                <div class="firebase-hint">
+                    Klicke in der Firebase Console auf <strong>„Aktivieren“</strong> und kopiere die angezeigte Datenbank-URL (endet auf <code>.firebaseio.com</code> oder <code>.firebasedatabase.app</code>).
+                </div>
+            </div>
+
+            <div class="firebase-form-group">
+                <label for="firebaseFamilyCodeInput" class="firebase-label">Familien-Code / Pfad (optional)</label>
+                <input type="text" id="firebaseFamilyCodeInput" class="firebase-input" placeholder="z. B. baby-trinkprotokoll" value="baby-trinkprotokoll">
+                <div class="firebase-hint">
+                    Trage auf beiden Handys dieselbe URL und denselben Familien-Code ein, damit beide auf dieselben Daten zugreifen.
+                </div>
+            </div>
+
+            <div id="firebaseModalStatus" class="firebase-status-box hidden"></div>
+
+            <div class="modal-actions" style="flex-wrap:wrap;">
+                <button type="button" class="modal-btn cancel" onclick="closeFirebaseModal()">Schließen</button>
+                <button type="button" id="firebaseDisconnectBtn" class="modal-btn hidden" style="background:#FEE2E2; color:#B91C1C;" onclick="disconnectFirebase()">Trennen</button>
+                <button type="button" id="firebaseConnectBtn" class="modal-btn" style="background:#0369A1; color:#FFFFFF;" onclick="connectFirebase()">Verbinden &amp; Sync</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST BENACHRICHTIGUNG -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Eintrag gespeichert!</div>
+
+    <script>
+        /* ==========================================================================
+           1. SICHERE SPEICHER-ENGINE MIT IN-MEMORY-FALLBACK
+           ========================================================================== */
+        const SafeStorage = (function () {
+            const memoryStore = {};
+            let localAvailable = false;
+
+            function testLocalStorage() {
+                try {
+                    const testKey = '__trinkprotokoll_storage_test__';
+                    window.localStorage.setItem(testKey, '1');
+                    window.localStorage.removeItem(testKey);
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            localAvailable = testLocalStorage();
+
+            return {
+                isLocalAvailable: function () {
+                    return localAvailable;
+                },
+                getItem: function (key) {
+                    if (localAvailable) {
+                        try {
+                            const val = window.localStorage.getItem(key);
+                            if (val !== null) {
+                                memoryStore[key] = val;
+                            }
+                            return val;
+                        } catch (e) {
+                            localAvailable = false;
+                        }
+                    }
+                    return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+                },
+                setItem: function (key, value) {
+                    const strVal = String(value);
+                    memoryStore[key] = strVal;
+                    if (localAvailable) {
+                        try {
+                            window.localStorage.setItem(key, strVal);
+                            return true;
+                        } catch (e) {
+                            localAvailable = false;
+                        }
+                    }
+                    return false;
+                }
+            };
+        })();
+
+        /* ==========================================================================
+           2. ANWENDUNGSZUSTAND & FIREBASE REALTIME DATABASE SYNC
+           ========================================================================== */
+        const STORAGE_KEY = 'baby_trinkprotokoll_entries_v2';
+        const DAYS_KEY = 'baby_trinkprotokoll_days_v2';
+        const GOAL_KEY = 'baby_trinkprotokoll_goal_v2';
+        const FIREBASE_CFG_KEY = 'baby_trinkprotokoll_firebase_cfg_v1';
+
+        let entries = [];
+        let customDays = [];
+        let selectedDate = '';
+        let isOverviewMode = false;
+        let pendingDeleteId = null;
+        let toastTimer = null;
+
+        // Firebase Realtime Database Zustand
+        let firebaseConfig = {
+            dbUrl: '',
+            familyPath: 'baby-trinkprotokoll'
+        };
+        let firebaseState = 'disconnected'; // 'disconnected' | 'syncing' | 'connected' | 'error'
+        let firebaseErrorMsg = '';
+        let firebaseEventSource = null;
+        let firebasePollTimer = null;
+        let isApplyingRemoteUpdate = false;
+        let lastSyncedHash = '';
+
+        function normalizeFirebaseDbUrl(rawUrl) {
+            if (!rawUrl) return '';
+            let clean = String(rawUrl).trim();
+            // Falls ein Unterpfad mitkopiert wurde, nur Protokoll + Host behalten
+            try {
+                if (!/^https?:\/\//i.test(clean)) {
+                    clean = 'https://' + clean;
+                }
+                const parsed = new URL(clean);
+                return parsed.origin;
+            } catch (e) {
+                return clean.replace(/\/+$/, '');
+            }
+        }
+
+        function sanitizeFamilyPath(rawPath) {
+            const clean = String(rawPath || 'baby-trinkprotokoll')
+                .trim()
+                .replace(/[^a-zA-Z0-9_-]/g, '-');
+            return clean || 'baby-trinkprotokoll';
+        }
+
+        function getFirebaseEndpointUrl() {
+            const base = normalizeFirebaseDbUrl(firebaseConfig.dbUrl);
+            const path = sanitizeFamilyPath(firebaseConfig.familyPath);
+            if (!base) return '';
+            return base + '/trinkprotokoll/' + encodeURIComponent(path) + '.json';
+        }
+
+        function loadFirebaseConfig() {
+            try {
+                const raw = SafeStorage.getItem(FIREBASE_CFG_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.dbUrl) {
+                        firebaseConfig.dbUrl = normalizeFirebaseDbUrl(parsed.dbUrl);
+                        firebaseConfig.familyPath = sanitizeFamilyPath(parsed.familyPath);
+                    }
+                }
+            } catch (e) {
+                // Ignorieren
+            }
+        }
+
+        function saveFirebaseConfig() {
+            SafeStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(firebaseConfig));
+        }
+
+        function getTodayStr() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function getCurrentTimeStr() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const min = String(now.getMinutes()).padStart(2, '0');
+            return `${h}:${min}`;
+        }
+
+        function updateStorageBadge() {
+            const badge = document.getElementById('storageBadge');
+            const fbBtn = document.getElementById('firebaseBtn');
+            if (!badge) return;
+
+            if (firebaseConfig.dbUrl) {
+                if (firebaseState === 'connected') {
+                    badge.className = 'storage-badge cloud-connected';
+                    badge.textContent = '☁️ Firebase Live-Sync';
+                    badge.title = 'Verbunden mit ' + firebaseConfig.dbUrl + ' (Pfad: ' + firebaseConfig.familyPath + ')';
+                    if (fbBtn) fbBtn.innerHTML = '<span>☁️ Verbunden</span>';
+                } else if (firebaseState === 'syncing') {
+                    badge.className = 'storage-badge cloud-syncing';
+                    badge.textContent = '↻ Synchronisiere...';
+                    badge.title = 'Daten werden mit Firebase abgeglichen...';
+                } else if (firebaseState === 'error') {
+                    badge.className = 'storage-badge cloud-error';
+                    badge.textContent = '⚠️ Firebase Fehler';
+                    badge.title = firebaseErrorMsg || 'Verbindung zur Firebase Realtime Database fehlgeschlagen.';
+                    if (fbBtn) fbBtn.innerHTML = '<span>⚠️ Firebase</span>';
+                }
+                return;
+            }
+
+            if (fbBtn) fbBtn.innerHTML = '<span>☁️ Firebase</span>';
+
+            if (SafeStorage.isLocalAvailable()) {
+                badge.className = 'storage-badge local';
+                badge.textContent = '● Lokal gespeichert';
+                badge.title = 'Einträge werden lokal gespeichert. Klicke auf „Firebase“ für Cloud-Sync.';
+            } else {
+                badge.className = 'storage-badge memory';
+                badge.textContent = '● Sitzungsspeicher aktiv';
+                badge.title = 'Browser blockiert lokalen Speicher. Verbinde Firebase oder nutze „Backup“.';
+            }
+        }
+
+        function computeStateHash(entryList, dayList, goalVal) {
+            return JSON.stringify({
+                entries: entryList || [],
+                customDays: dayList || [],
+                dailyGoal: goalVal || ''
+            });
+        }
+
+        function applyRemoteSnapshotData(remoteData) {
+            if (!remoteData || typeof remoteData !== 'object') return false;
+
+            const remoteEntries = Array.isArray(remoteData.entries) ? remoteData.entries : [];
+            const remoteDays = Array.isArray(remoteData.customDays) ? remoteData.customDays : [];
+            const remoteGoal = remoteData.dailyGoal !== undefined ? String(remoteData.dailyGoal) : '';
+
+            const incomingHash = computeStateHash(remoteEntries, remoteDays, remoteGoal);
+            if (incomingHash === lastSyncedHash) {
+                return false;
+            }
+
+            isApplyingRemoteUpdate = true;
+            try {
+                entries = remoteEntries;
+                const mergedDays = new Set([getTodayStr(), selectedDate, ...remoteDays]);
+                entries.forEach(function (item) {
+                    if (item && item.date) mergedDays.add(item.date);
+                });
+                customDays = Array.from(mergedDays).filter(Boolean);
+
+                const goalInput = document.getElementById('dailyGoalInput');
+                if (goalInput && remoteData.dailyGoal !== undefined) {
+                    goalInput.value = remoteGoal;
+                    SafeStorage.setItem(GOAL_KEY, remoteGoal);
+                }
+
+                lastSyncedHash = computeStateHash(entries, customDays, goalInput ? goalInput.value : '');
+                SafeStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+                SafeStorage.setItem(DAYS_KEY, JSON.stringify(customDays));
+                renderApp();
+            } finally {
+                isApplyingRemoteUpdate = false;
+            }
+            return true;
+        }
+
+        async function pushStateToFirebase() {
+            const endpoint = getFirebaseEndpointUrl();
+            if (!endpoint || isApplyingRemoteUpdate) return;
+
+            firebaseState = 'syncing';
+            updateStorageBadge();
+
+            const goalInput = document.getElementById('dailyGoalInput');
+            const goalVal = goalInput ? goalInput.value : '';
+            const payload = {
+                entries: entries,
+                customDays: customDays,
+                dailyGoal: goalVal,
+                updatedAt: new Date().toISOString()
+            };
+
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status + ' – Prüfe URL und Testmodus-Regeln.');
+                }
+
+                lastSyncedHash = computeStateHash(entries, customDays, goalVal);
+                firebaseState = 'connected';
+                firebaseErrorMsg = '';
+            } catch (err) {
+                firebaseState = 'error';
+                firebaseErrorMsg = err && err.message ? err.message : 'Netzwerkfehler bei Firebase';
+            }
+            updateStorageBadge();
+        }
+
+        async function pullStateFromFirebase(mergeIfRemoteEmpty) {
+            const endpoint = getFirebaseEndpointUrl();
+            if (!endpoint) return false;
+
+            firebaseState = 'syncing';
+            updateStorageBadge();
+
+            try {
+                const response = await fetch(endpoint, { method: 'GET' });
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status + ' – Zugriff verweigert oder URL ungültig.');
+                }
+
+                const data = await response.json();
+                firebaseState = 'connected';
+                firebaseErrorMsg = '';
+
+                if (data === null) {
+                    // Datenbank ist noch leer -> lokale Daten hochladen
+                    if (mergeIfRemoteEmpty) {
+                        await pushStateToFirebase();
+                    }
+                } else {
+                    const changed = applyRemoteSnapshotData(data);
+                    if (changed && !mergeIfRemoteEmpty) {
+                        showToast('Neue Daten von Firebase empfangen ☁️');
+                    }
+                }
+                updateStorageBadge();
+                return true;
+            } catch (err) {
+                firebaseState = 'error';
+                firebaseErrorMsg = err && err.message ? err.message : 'Verbindungsfehler';
+                updateStorageBadge();
+                return false;
+            }
+        }
+
+        function stopFirebaseRealtimeListener() {
+            if (firebaseEventSource) {
+                try {
+                    firebaseEventSource.close();
+                } catch (e) {}
+                firebaseEventSource = null;
+            }
+            if (firebasePollTimer) {
+                clearInterval(firebasePollTimer);
+                firebasePollTimer = null;
+            }
+        }
+
+        function startFirebaseRealtimeListener() {
+            stopFirebaseRealtimeListener();
+            const endpoint = getFirebaseEndpointUrl();
+            if (!endpoint) return;
+
+            // 1. Live-Stream via Server-Sent Events (EventSource) der Firebase REST API
+            if (typeof window.EventSource !== 'undefined') {
+                try {
+                    firebaseEventSource = new EventSource(endpoint);
+                    firebaseEventSource.addEventListener('put', function (event) {
+                        try {
+                            const parsed = JSON.parse(event.data);
+                            if (parsed && parsed.path === '/' && parsed.data) {
+                                const changed = applyRemoteSnapshotData(parsed.data);
+                                if (changed) {
+                                    showToast('Synchronisiert mit Firebase ☁️');
+                                }
+                            } else if (parsed && parsed.path && parsed.path !== '/') {
+                                // Teil-Update -> kompletten Stand sauber abrufen
+                                pullStateFromFirebase(false);
+                            }
+                            firebaseState = 'connected';
+                            firebaseErrorMsg = '';
+                            updateStorageBadge();
+                        } catch (e) {}
+                    });
+
+                    firebaseEventSource.addEventListener('patch', function () {
+                        pullStateFromFirebase(false);
+                    });
+
+                    firebaseEventSource.onerror = function () {
+                        // Fallback-Polling übernimmt nahtlos
+                    };
+                } catch (e) {
+                    firebaseEventSource = null;
+                }
+            }
+
+            // 2. Zusätzliches Sicherheits-Polling alle 8 Sekunden (für mobile Safari-Hintergrundwechsel)
+            firebasePollTimer = setInterval(function () {
+                if (firebaseConfig.dbUrl && document.visibilityState !== 'hidden') {
+                    pullStateFromFirebase(false);
+                }
+            }, 8000);
+        }
+
+        function openFirebaseModal() {
+            const modal = document.getElementById('firebaseModal');
+            const urlInput = document.getElementById('firebaseUrlInput');
+            const pathInput = document.getElementById('firebaseFamilyCodeInput');
+            const disconnectBtn = document.getElementById('firebaseDisconnectBtn');
+
+            if (urlInput) urlInput.value = firebaseConfig.dbUrl || '';
+            if (pathInput) pathInput.value = firebaseConfig.familyPath || 'baby-trinkprotokoll';
+
+            if (disconnectBtn) {
+                if (firebaseConfig.dbUrl) {
+                    disconnectBtn.classList.remove('hidden');
+                } else {
+                    disconnectBtn.classList.add('hidden');
+                }
+            }
+
+            updateFirebaseModalStatus();
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeFirebaseModal() {
+            const modal = document.getElementById('firebaseModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function updateFirebaseModalStatus(customMessage, isError) {
+            const statusBox = document.getElementById('firebaseModalStatus');
+            if (!statusBox) return;
+
+            if (customMessage) {
+                statusBox.classList.remove('hidden');
+                statusBox.style.background = isError ? '#FEE2E2' : '#E0F2FE';
+                statusBox.style.color = isError ? '#B91C1C' : '#0369A1';
+                statusBox.textContent = customMessage;
+                return;
+            }
+
+            if (firebaseConfig.dbUrl && firebaseState === 'connected') {
+                statusBox.classList.remove('hidden');
+                statusBox.style.background = '#E6F4EA';
+                statusBox.style.color = '#1E7E34';
+                statusBox.textContent = '✅ Verbunden mit: ' + firebaseConfig.dbUrl + ' (Pfad: ' + firebaseConfig.familyPath + ')';
+            } else if (firebaseConfig.dbUrl && firebaseState === 'error') {
+                statusBox.classList.remove('hidden');
+                statusBox.style.background = '#FEE2E2';
+                statusBox.style.color = '#B91C1C';
+                statusBox.textContent = '⚠️ Fehler: ' + (firebaseErrorMsg || 'Verbindung fehlgeschlagen');
+            } else {
+                statusBox.classList.add('hidden');
+            }
+        }
+
+        async function connectFirebase() {
+            const urlInput = document.getElementById('firebaseUrlInput');
+            const pathInput = document.getElementById('firebaseFamilyCodeInput');
+            const connectBtn = document.getElementById('firebaseConnectBtn');
+
+            const normalizedUrl = normalizeFirebaseDbUrl(urlInput ? urlInput.value : '');
+            const cleanPath = sanitizeFamilyPath(pathInput ? pathInput.value : 'baby-trinkprotokoll');
+
+            if (!normalizedUrl || (!normalizedUrl.includes('firebaseio.com') && !normalizedUrl.includes('firebasedatabase.app'))) {
+                updateFirebaseModalStatus('Bitte gib eine gültige Firebase Realtime Database URL ein (z. B. https://dein-projekt-default-rtdb.europe-west1.firebasedatabase.app).', true);
+                return;
+            }
+
+            firebaseConfig.dbUrl = normalizedUrl;
+            firebaseConfig.familyPath = cleanPath;
+            saveFirebaseConfig();
+
+            if (connectBtn) {
+                connectBtn.disabled = true;
+                connectBtn.textContent = 'Verbinde...';
+            }
+            updateFirebaseModalStatus('Verbindung zu Firebase wird hergestellt...', false);
+
+            const ok = await pullStateFromFirebase(true);
+
+            if (connectBtn) {
+                connectBtn.disabled = false;
+                connectBtn.textContent = 'Verbinden & Sync';
+            }
+
+            if (ok) {
+                startFirebaseRealtimeListener();
+                document.getElementById('firebaseDisconnectBtn').classList.remove('hidden');
+                updateFirebaseModalStatus();
+                showToast('Firebase erfolgreich verbunden! ☁️');
+            } else {
+                updateFirebaseModalStatus('Verbindung fehlgeschlagen: ' + firebaseErrorMsg + ' – Hast du in der Firebase Console auf „Aktivieren“ geklickt?', true);
+            }
+        }
+
+        function disconnectFirebase() {
+            stopFirebaseRealtimeListener();
+            firebaseConfig.dbUrl = '';
+            firebaseState = 'disconnected';
+            firebaseErrorMsg = '';
+            saveFirebaseConfig();
+            updateStorageBadge();
+            document.getElementById('firebaseDisconnectBtn').classList.add('hidden');
+            updateFirebaseModalStatus('Firebase-Verbindung getrennt. Daten bleiben lokal gespeichert.', false);
+            showToast('Firebase getrennt.');
+        }
+
+        function copyFirebaseConfigLink() {
+            const urlInput = document.getElementById('firebaseUrlInput');
+            const pathInput = document.getElementById('firebaseFamilyCodeInput');
+            const textToCopy = 'Firebase URL: ' + (urlInput ? urlInput.value : '') + '\nFamilien-Code: ' + (pathInput ? pathInput.value : 'baby-trinkprotokoll');
+
+            const tempArea = document.createElement('textarea');
+            tempArea.value = textToCopy;
+            tempArea.style.position = 'fixed';
+            tempArea.style.opacity = '0';
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Firebase-Daten kopiert! 📋');
+            } catch (e) {
+                showToast('Kopieren nicht möglich.');
+            }
+            document.body.removeChild(tempArea);
+        }
+
+        function loadState() {
+            loadFirebaseConfig();
+            try {
+                const rawEntries = SafeStorage.getItem(STORAGE_KEY);
+                if (rawEntries) {
+                    const parsed = JSON.parse(rawEntries);
+                    if (Array.isArray(parsed)) {
+                        entries = parsed;
+                    }
+                }
+            } catch (e) {
+                entries = [];
+            }
+
+            try {
+                const rawDays = SafeStorage.getItem(DAYS_KEY);
+                if (rawDays) {
+                    const parsedDays = JSON.parse(rawDays);
+                    if (Array.isArray(parsedDays)) {
+                        customDays = parsedDays;
+                    }
+                }
+            } catch (e) {
+                customDays = [];
+            }
+
+            const savedGoal = SafeStorage.getItem(GOAL_KEY);
+            const goalInput = document.getElementById('dailyGoalInput');
+            if (goalInput && savedGoal) {
+                goalInput.value = savedGoal;
+            }
+        }
+
+        function persistState() {
+            try {
+                SafeStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+                SafeStorage.setItem(DAYS_KEY, JSON.stringify(customDays));
+            } catch (e) {
+                // Fallback greift automatisch über SafeStorage
+            }
+            updateStorageBadge();
+            if (firebaseConfig.dbUrl && !isApplyingRemoteUpdate) {
+                pushStateToFirebase();
+            }
+        }
+
+        function initApp() {
+            loadState();
+            selectedDate = getTodayStr();
+            if (!customDays.includes(selectedDate)) {
+                customDays.push(selectedDate);
+            }
+
+            updateStorageBadge();
+            setDefaultDateTime();
+            renderApp();
+
+            // Falls Firebase bereits konfiguriert ist, sofort Live-Sync starten
+            if (firebaseConfig.dbUrl) {
+                pullStateFromFirebase(true).then(function (ok) {
+                    if (ok) {
+                        startFirebaseRealtimeListener();
+                    }
+                });
+            }
+
+            // Tagesziel-Änderungen live speichern & mit Firebase synchronisieren
+            const goalInput = document.getElementById('dailyGoalInput');
+            if (goalInput) {
+                goalInput.addEventListener('input', function () {
+                    SafeStorage.setItem(GOAL_KEY, this.value);
+                    renderApp();
+                    if (firebaseConfig.dbUrl && !isApplyingRemoteUpdate) {
+                        pushStateToFirebase();
+                    }
+                });
+            }
+
+            // Enter-Taste in Eingabefeldern löst direkt Speichern aus (ohne Form-Reload)
+            ['amountInput', 'weightInput', 'timeInput'].forEach(function (id) {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('keydown', function (ev) {
+                        if (ev.key === 'Enter') {
+                            ev.preventDefault();
+                            saveEntryAction();
+                        }
+                    });
+                }
+            });
+        }
+
+        /* ==========================================================================
+           3. TAGES-NAVIGATION & KATEGORIEN
+           ========================================================================== */
+        function getAllAvailableDates() {
+            const set = new Set([getTodayStr(), selectedDate, ...customDays]);
+            entries.forEach(function (item) {
+                if (item && item.date) set.add(item.date);
+            });
+            return Array.from(set).filter(Boolean).sort(function (a, b) {
+                return a.localeCompare(b);
+            });
+        }
+
+        function selectDay(dateStr) {
+            if (!dateStr) return;
+            selectedDate = dateStr;
+            if (!customDays.includes(dateStr)) {
+                customDays.push(dateStr);
+                persistState();
+            }
+            if (isOverviewMode) {
+                isOverviewMode = false;
+                updateOverviewButtonUI();
+            }
+            resetForm();
+            renderApp();
+        }
+
+        function navigateDay(step) {
+            const allDates = getAllAvailableDates();
+            const idx = allDates.indexOf(selectedDate);
+            if (idx === -1) return;
+            const targetIdx = idx + step;
+            if (targetIdx >= 0 && targetIdx < allDates.length) {
+                selectDay(allDates[targetIdx]);
+            }
+        }
+
+        function openNewDayPicker() {
+            const picker = document.getElementById('newDayPickerInput');
+            if (!picker) return;
+            picker.value = selectedDate || getTodayStr();
+            if (typeof picker.showPicker === 'function') {
+                try {
+                    picker.showPicker();
+                    return;
+                } catch (e) {
+                    // Fallback unten
+                }
+            }
+            picker.classList.remove('sr-only');
+            picker.focus();
+            picker.click();
+            setTimeout(function () {
+                picker.classList.add('sr-only');
+            }, 300);
+        }
+
+        function handleNewDaySelected(dateStr) {
+            if (!dateStr) return;
+            selectDay(dateStr);
+            const info = formatDayHeader(dateStr);
+            showToast('Tag geöffnet: ' + info.badge + ' (' + info.shortDate + ')');
+        }
+
+        function handleFormDateChange(dateStr) {
+            if (!dateStr) return;
+            if (!document.getElementById('editEntryId').value) {
+                selectDay(dateStr);
+            }
+        }
+
+        function toggleOverviewMode() {
+            isOverviewMode = !isOverviewMode;
+            updateOverviewButtonUI();
+            renderApp();
+        }
+
+        function updateOverviewButtonUI() {
+            const icon = document.getElementById('overviewBtnIcon');
+            const text = document.getElementById('overviewBtnText');
+            if (isOverviewMode) {
+                icon.textContent = '📅';
+                text.textContent = 'Einzeltag';
+            } else {
+                icon.textContent = '📊';
+                text.textContent = 'Alle Tage';
+            }
+        }
+
+        /* ==========================================================================
+           4. EINTRÄGE HINZUFÜGEN, BEARBEITEN & LÖSCHEN
+           ========================================================================== */
+        function setDefaultDateTime() {
+            const dateEl = document.getElementById('dateInput');
+            const timeEl = document.getElementById('timeInput');
+            if (dateEl) dateEl.value = selectedDate || getTodayStr();
+            if (timeEl) timeEl.value = getCurrentTimeStr();
+        }
+
+        function setNowTime() {
+            const timeEl = document.getElementById('timeInput');
+            if (timeEl) timeEl.value = getCurrentTimeStr();
+        }
+
+        function addQuickAmount(ml) {
+            const input = document.getElementById('amountInput');
+            if (!input) return;
+            const current = parseInt(input.value, 10) || 0;
+            input.value = current + ml;
+        }
+
+        function clearAmountInput() {
+            const input = document.getElementById('amountInput');
+            if (input) input.value = '';
+        }
+
+        function saveEntryAction() {
+            const editId = document.getElementById('editEntryId').value.trim();
+            const dateInputVal = document.getElementById('dateInput').value.trim();
+            const timeInputVal = document.getElementById('timeInput').value.trim();
+            const amountRaw = document.getElementById('amountInput').value.trim();
+            const weightRaw = document.getElementById('weightInput').value.trim();
+            const weightUnit = document.getElementById('weightUnitInput').value || 'g';
+            const typeVal = document.getElementById('typeInput').value || 'Pre-Nahrung';
+
+            const date = dateInputVal || selectedDate || getTodayStr();
+            const time = timeInputVal || getCurrentTimeStr();
+            const amount = parseInt(amountRaw, 10);
+
+            if (isNaN(amount) || amount <= 0) {
+                showToast('Bitte eine gültige Flaschenmenge in ml eingeben!');
+                const amountEl = document.getElementById('amountInput');
+                if (amountEl) amountEl.focus();
+                return;
+            }
+
+            let weight = null;
+            if (weightRaw !== '') {
+                const normalizedWeight = parseFloat(weightRaw.replace(',', '.'));
+                if (!isNaN(normalizedWeight) && normalizedWeight > 0) {
+                    weight = normalizedWeight;
+                }
+            }
+
+            if (editId) {
+                const index = entries.findIndex(function (item) {
+                    return item.id === editId;
+                });
+                if (index !== -1) {
+                    entries[index] = {
+                        id: editId,
+                        date: date,
+                        time: time,
+                        amount: amount,
+                        weight: weight,
+                        weightUnit: weight !== null ? weightUnit : null,
+                        type: typeVal
+                    };
+                }
+            } else {
+                const newEntry = {
+                    id: 'entry_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                    date: date,
+                    time: time,
+                    amount: amount,
+                    weight: weight,
+                    weightUnit: weight !== null ? weightUnit : null,
+                    type: typeVal
+                };
+                entries.push(newEntry);
+            }
+
+            selectedDate = date;
+            if (!customDays.includes(date)) {
+                customDays.push(date);
+            }
+
+            persistState();
+            resetForm();
+            renderApp();
+            showToast('Eintrag gespeichert! (' + amount + ' ml)');
+        }
+
+        function resetForm() {
+            document.getElementById('editEntryId').value = '';
+            document.getElementById('amountInput').value = '';
+            document.getElementById('weightInput').value = '';
+            document.getElementById('typeInput').value = 'Pre-Nahrung';
+            document.getElementById('cancelEditBtn').classList.add('hidden');
+            setDefaultDateTime();
+            updateFormHeaderLabels();
+        }
+
+        function updateFormHeaderLabels() {
+            const editId = document.getElementById('editEntryId').value;
+            const info = formatDayHeader(selectedDate);
+            const label = info.isToday ? 'Heute' : info.shortDate;
+            const titleEl = document.getElementById('formTitle');
+            const btnTextEl = document.getElementById('submitBtnText');
+
+            if (editId) {
+                titleEl.textContent = '✏️ Eintrag vom ' + label + ' bearbeiten';
+                btnTextEl.textContent = 'Änderungen speichern';
+            } else {
+                titleEl.textContent = '♡ Flasche für ' + label + ' eintragen';
+                btnTextEl.textContent = 'Eintrag hinzufügen';
+            }
+        }
+
+        function editEntry(id) {
+            const entry = entries.find(function (item) {
+                return item.id === id;
+            });
+            if (!entry) return;
+
+            selectedDate = entry.date;
+            if (isOverviewMode) {
+                isOverviewMode = false;
+                updateOverviewButtonUI();
+            }
+
+            document.getElementById('editEntryId').value = entry.id;
+            document.getElementById('dateInput').value = entry.date;
+            document.getElementById('timeInput').value = entry.time;
+            document.getElementById('amountInput').value = entry.amount;
+            document.getElementById('weightInput').value = (entry.weight !== null && entry.weight !== undefined) ? entry.weight : '';
+            document.getElementById('weightUnitInput').value = entry.weightUnit || 'g';
+            document.getElementById('typeInput').value = entry.type || 'Pre-Nahrung';
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+
+            renderApp();
+            updateFormHeaderLabels();
+
+            const formContainer = document.getElementById('entryFormContainer');
+            if (formContainer && typeof formContainer.scrollIntoView === 'function') {
+                formContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function askDeleteEntry(id) {
+            pendingDeleteId = id;
+            const modal = document.getElementById('deleteModal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeDeleteModal() {
+            pendingDeleteId = null;
+            const modal = document.getElementById('deleteModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function confirmDeleteEntry() {
+            if (pendingDeleteId) {
+                entries = entries.filter(function (item) {
+                    return item.id !== pendingDeleteId;
+                });
+                persistState();
+                renderApp();
+                showToast('Eintrag gelöscht.');
+            }
+            closeDeleteModal();
+        }
+
+        /* ==========================================================================
+           5. FORMATIERUNG & RENDERING
+           ========================================================================== */
+        function formatDayHeader(dateStr) {
+            const parts = dateStr.split('-').map(Number);
+            const year = parts[0];
+            const month = parts[1];
+            const day = parts[2];
+            const entryDate = new Date(year, month - 1, day);
+
+            const now = new Date();
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const yesterday = new Date(today);
+            yesterday.setDate(yesterday.getDate() - 1);
+
+            const weekdays = ['So.', 'Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.'];
+            const weekday = weekdays[entryDate.getDay()];
+            const shortDate = String(day).padStart(2, '0') + '.' + String(month).padStart(2, '0') + '.' + year;
+            const tabDate = String(day).padStart(2, '0') + '.' + String(month).padStart(2, '0') + '.';
+
+            if (entryDate.getTime() === today.getTime()) {
+                return { badge: 'Heute', subtitle: weekday + ', ' + shortDate, shortDate: shortDate, tabLabel: 'Heute (' + tabDate + ')', isToday: true };
+            }
+            if (entryDate.getTime() === yesterday.getTime()) {
+                return { badge: 'Gestern', subtitle: weekday + ', ' + shortDate, shortDate: shortDate, tabLabel: 'Gestern (' + tabDate + ')', isToday: false };
+            }
+            return { badge: shortDate, subtitle: weekday, shortDate: shortDate, tabLabel: weekday + ' ' + tabDate, isToday: false };
+        }
+
+        function formatWeight(item) {
+            if (item.weight === null || item.weight === undefined || item.weight === '') return null;
+            return item.weight + ' ' + (item.weightUnit || 'g');
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderApp() {
+            const navBar = document.getElementById('dayNavigationBar');
+            const singleDayView = document.getElementById('singleDayView');
+            const overviewSection = document.getElementById('allDaysOverviewSection');
+
+            if (isOverviewMode) {
+                navBar.classList.add('hidden');
+                singleDayView.classList.add('hidden');
+                overviewSection.classList.remove('hidden');
+                renderAllDaysOverview();
+            } else {
+                navBar.classList.remove('hidden');
+                singleDayView.classList.remove('hidden');
+                overviewSection.classList.add('hidden');
+                renderDayNavigation();
+                renderSingleDay();
+                updateFormHeaderLabels();
+            }
+        }
+
+        function renderDayNavigation() {
+            const allDates = getAllAvailableDates();
+            const currentIndex = allDates.indexOf(selectedDate);
+
+            document.getElementById('prevDayBtn').disabled = currentIndex <= 0;
+            document.getElementById('nextDayBtn').disabled = currentIndex === -1 || currentIndex >= allDates.length - 1;
+
+            const currentInfo = formatDayHeader(selectedDate);
+            document.getElementById('navCurrentDayTitle').textContent =
+                (currentInfo.isToday || currentInfo.badge === 'Gestern')
+                    ? currentInfo.badge + ' · ' + currentInfo.subtitle
+                    : currentInfo.subtitle + ', ' + currentInfo.badge;
+
+            const tabsContainer = document.getElementById('dayTabsList');
+
+            tabsContainer.innerHTML = allDates.map(function (dateStr) {
+                const isActive = dateStr === selectedDate;
+                const info = formatDayHeader(dateStr);
+                const dayTotal = entries
+                    .filter(function (e) { return e.date === dateStr; })
+                    .reduce(function (sum, e) { return sum + e.amount; }, 0);
+
+                return '<button type="button" class="day-tab ' + (isActive ? 'active' : '') + '" onclick="selectDay(\'' + dateStr + '\')">' +
+                    '<span>' + escapeHtml(info.tabLabel) + '</span>' +
+                    '<span class="day-tab-ml">' + dayTotal + ' ml</span>' +
+                    '</button>';
+            }).join('');
+        }
+
+        function renderSingleDay() {
+            const summaryContainer = document.getElementById('selectedDaySummary');
+            const tableContainer = document.getElementById('singleDayTableContainer');
+            const dailyGoal = parseInt(document.getElementById('dailyGoalInput').value, 10) || 0;
+
+            const dayEntries = entries
+                .filter(function (item) { return item.date === selectedDate; })
+                .sort(function (a, b) { return a.time.localeCompare(b.time); });
+
+            const totalMl = dayEntries.reduce(function (sum, item) { return sum + item.amount; }, 0);
+            const bottleCount = dayEntries.length;
+            const avgMl = bottleCount > 0 ? Math.round(totalMl / bottleCount) : 0;
+
+            const weightedEntries = dayEntries.filter(function (item) {
+                return item.weight !== null && item.weight !== undefined && item.weight !== '';
+            });
+            const latestWeightStr = weightedEntries.length > 0 ? formatWeight(weightedEntries[weightedEntries.length - 1]) : '—';
+            const dayInfo = formatDayHeader(selectedDate);
+
+            let goalHtml = '';
+            if (dailyGoal > 0) {
+                const pct = Math.min(100, Math.round((totalMl / dailyGoal) * 100));
+                goalHtml = '<div class="goal-progress-card">' +
+                    '<div class="goal-progress-header">' +
+                    '<span>🎯 Tagesziel (' + escapeHtml(dayInfo.badge) + '): ' + totalMl + ' / ' + dailyGoal + ' ml</span>' +
+                    '<span style="color:#C4787E;">' + pct + '%</span>' +
+                    '</div>' +
+                    '<div class="goal-track"><div class="goal-fill" style="width:' + pct + '%;"></div></div>' +
+                    '</div>';
+            }
+
+            summaryContainer.innerHTML =
+                '<span class="summary-badge">♡ Tages-Bilanz</span>' +
+                '<h2 class="summary-heading">' + escapeHtml(dayInfo.badge) + ' <span>(' + escapeHtml(dayInfo.subtitle) + ')</span></h2>' +
+                '<div class="stats-grid">' +
+                    '<div class="stat-card highlight">' +
+                        '<span class="stat-label">Gesamt getrunken</span>' +
+                        '<span class="stat-value">' + totalMl + ' <small>ml</small></span>' +
+                    '</div>' +
+                    '<div class="stat-card">' +
+                        '<span class="stat-label">Flaschenanzahl</span>' +
+                        '<span class="stat-value">' + bottleCount + ' <small>🍼</small></span>' +
+                    '</div>' +
+                    '<div class="stat-card">' +
+                        '<span class="stat-label">Ø pro Flasche</span>' +
+                        '<span class="stat-value">' + avgMl + ' <small>ml</small></span>' +
+                    '</div>' +
+                    '<div class="stat-card">' +
+                        '<span class="stat-label">Tagesgewicht</span>' +
+                        '<span class="stat-value" style="font-size:1.25rem;">' + escapeHtml(latestWeightStr) + '</span>' +
+                    '</div>' +
+                '</div>' +
+                goalHtml;
+
+            if (dayEntries.length === 0) {
+                tableContainer.innerHTML =
+                    '<div class="empty-state">' +
+                        '<div class="empty-state-icon">🍼🧸</div>' +
+                        '<h3 class="empty-state-title">Für ' + escapeHtml(dayInfo.badge) + ' (' + escapeHtml(dayInfo.shortDate) + ') noch kein Eintrag</h3>' +
+                        '<p class="empty-state-text">Trage oben Uhrzeit und Trinkmenge in ml ein – die Tages-Bilanz rechnet sofort alles zusammen.</p>' +
+                    '</div>';
+                return;
+            }
+
+            const rowsHtml = dayEntries.map(function (item) {
+                const wStr = formatWeight(item);
+                return '<div class="sheet-row">' +
+                    '<div class="cell-date">' + escapeHtml(dayInfo.shortDate) + '</div>' +
+                    '<div class="cell-time">' + escapeHtml(item.time) + '</div>' +
+                    '<div class="cell-bottle">' +
+                        '<span class="ml-pill">' + item.amount + ' ml</span>' +
+                        '<span class="type-sub">' + escapeHtml(item.type || 'Pre-Nahrung') + '</span>' +
+                    '</div>' +
+                    '<div class="cell-weight">' +
+                        '<span>' + (wStr ? escapeHtml(wStr) : '<span style="color:#C8A485;">—</span>') + '</span>' +
+                        '<span class="row-actions no-print">' +
+                            '<button type="button" class="icon-btn" onclick="editEntry(\'' + item.id + '\')" title="Bearbeiten">✏️</button>' +
+                            '<button type="button" class="icon-btn" onclick="askDeleteEntry(\'' + item.id + '\')" title="Löschen">🗑️</button>' +
+                        '</span>' +
+                    '</div>' +
+                '</div>';
+            }).join('');
+
+            tableContainer.innerHTML =
+                '<div class="protocol-sheet">' +
+                    '<div class="sheet-head">' +
+                        '<div class="sheet-head-cell"><span style="font-family:sans-serif; font-size:0.85rem;">♡</span><span>Datum</span></div>' +
+                        '<div class="sheet-head-cell"><span>Uhrzeit</span></div>' +
+                        '<div class="sheet-head-cell"><span>Flasche</span></div>' +
+                        '<div class="sheet-head-cell end"><span>Gewicht</span><span style="font-family:sans-serif; font-size:0.85rem;">♡</span></div>' +
+                    '</div>' +
+                    rowsHtml +
+                    '<div class="sheet-footer">' +
+                        '<span>Gesamt getrunken (' + bottleCount + ' ' + (bottleCount === 1 ? 'Flasche' : 'Flaschen') + '):</span>' +
+                        '<span class="sheet-total-badge">' + totalMl + ' ml</span>' +
+                    '</div>' +
+                '</div>';
+        }
+
+        function renderAllDaysOverview() {
+            const container = document.getElementById('allDaysOverviewSection');
+            const allDates = getAllAvailableDates();
+
+            const cardsHtml = allDates.map(function (dateStr) {
+                const dayEntries = entries.filter(function (e) { return e.date === dateStr; });
+                const totalMl = dayEntries.reduce(function (sum, e) { return sum + e.amount; }, 0);
+                const count = dayEntries.length;
+                const avg = count > 0 ? Math.round(totalMl / count) : 0;
+                const info = formatDayHeader(dateStr);
+                const isSelected = dateStr === selectedDate;
+
+                const weighted = dayEntries
+                    .filter(function (e) { return e.weight !== null && e.weight !== undefined && e.weight !== ''; })
+                    .sort(function (a, b) { return a.time.localeCompare(b.time); });
+                const weightText = weighted.length > 0 ? formatWeight(weighted[weighted.length - 1]) : '—';
+
+                return '<div class="overview-card ' + (isSelected ? 'selected' : '') + '" onclick="selectDay(\'' + dateStr + '\')">' +
+                    '<div>' +
+                        '<strong style="font-size:1rem; color:#362621;">' + escapeHtml(info.badge) + '</strong> ' +
+                        '<span style="font-size:0.78rem; color:#6D4C3D;">' + escapeHtml(info.subtitle) + '</span>' +
+                        '<div style="font-size:0.78rem; color:#6D4C3D; margin-top:4px;">' +
+                            count + ' ' + (count === 1 ? 'Flasche' : 'Flaschen') + ' · Ø ' + avg + ' ml · Gewicht: <strong>' + escapeHtml(weightText) + '</strong>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div style="display:flex; align-items:center; gap:10px;">' +
+                        '<div style="text-align:right;">' +
+                            '<span style="display:block; font-size:0.65rem; text-transform:uppercase; font-weight:800; color:#C4787E;">Gesamt</span>' +
+                            '<strong style="font-size:1.15rem; color:#362621;">' + totalMl + ' ml</strong>' +
+                        '</div>' +
+                        '<span style="background:#F0E4D7; color:#4A352E; padding:6px 10px; border-radius:12px; font-size:0.75rem; font-weight:800;">Öffnen →</span>' +
+                    '</div>' +
+                '</div>';
+            }).join('');
+
+            container.innerHTML =
+                '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">' +
+                    '<div>' +
+                        '<h2 class="entry-title" style="margin:0;">♡ Alle Tage im Überblick</h2>' +
+                        '<p style="margin:2px 0 0; font-size:0.78rem; color:#6D4C3D;">Tippe auf einen Tag, um ihn einzeln zu öffnen.</p>' +
+                    '</div>' +
+                    '<button type="button" class="pill-btn accent" onclick="toggleOverviewMode()">Zurück</button>' +
+                '</div>' +
+                '<div class="overview-list">' + cardsHtml + '</div>';
+        }
+
+        /* ==========================================================================
+           6. BACKUP EXPORT / IMPORT (JSON) & CSV-EXPORT
+           ========================================================================== */
+        function downloadFile(content, filename, mimeType) {
+            try {
+                const blob = new Blob([content], { type: mimeType });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(function () {
+                    URL.revokeObjectURL(url);
+                }, 1000);
+            } catch (e) {
+                showToast('Download in dieser Ansicht nicht unterstützt.');
+            }
+        }
+
+        function exportBackupJSON() {
+            const payload = {
+                app: 'Baby-Trinkprotokoll',
+                version: 2,
+                exportedAt: new Date().toISOString(),
+                dailyGoal: document.getElementById('dailyGoalInput').value || '',
+                customDays: customDays,
+                entries: entries
+            };
+            downloadFile(
+                JSON.stringify(payload, null, 2),
+                'Trinkprotokoll_Backup_' + getTodayStr() + '.json',
+                'application/json;charset=utf-8'
+            );
+            showToast('Backup-Datei heruntergeladen! 💾');
+        }
+
+        function triggerImportJSON() {
+            const fileInput = document.getElementById('importJsonInput');
+            if (fileInput) {
+                fileInput.value = '';
+                fileInput.click();
+            }
+        }
+
+        function handleImportJSON(event) {
+            const file = event.target && event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (!data || !Array.isArray(data.entries)) {
+                        showToast('Ungültige Backup-Datei.');
+                        return;
+                    }
+                    entries = data.entries;
+                    if (Array.isArray(data.customDays)) {
+                        customDays = data.customDays;
+                    }
+                    if (data.dailyGoal !== undefined) {
+                        document.getElementById('dailyGoalInput').value = data.dailyGoal;
+                        SafeStorage.setItem(GOAL_KEY, data.dailyGoal);
+                    }
+                    persistState();
+                    renderApp();
+                    showToast('Backup erfolgreich geladen! (' + entries.length + ' Einträge)');
+                } catch (err) {
+                    showToast('Fehler beim Lesen der Backup-Datei.');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function exportCSV() {
+            const dayEntries = entries
+                .filter(function (item) { return item.date === selectedDate; })
+                .sort(function (a, b) { return a.time.localeCompare(b.time); });
+
+            if (dayEntries.length === 0) {
+                showToast('Keine Einträge für diesen Tag vorhanden.');
+                return;
+            }
+
+            let csv = '\uFEFFDatum;Uhrzeit;Flasche (ml);Inhalt;Gewicht\n';
+            dayEntries.forEach(function (item) {
+                const parts = item.date.split('-');
+                const formattedDate = parts[2] + '.' + parts[1] + '.' + parts[0];
+                const weightText = formatWeight(item) || '';
+                csv += formattedDate + ';' + item.time + ';' + item.amount + ';' + (item.type || 'Pre-Nahrung') + ';' + weightText + '\n';
+            });
+
+            downloadFile(csv, 'Trinkprotokoll_' + selectedDate + '.csv', 'text/csv;charset=utf-8;');
+            showToast('CSV für ' + selectedDate + ' exportiert! 📥');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.add('visible');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                toast.classList.remove('visible');
+            }, 2600);
+        }
+
+        // Start nach vollständigem Laden des DOM
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
