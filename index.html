@@ -22,6 +22,8 @@
       --green-bg: #eaf5ef;
       --blue-sync: #3b7a9e;
       --blue-bg: #eaf3f8;
+      --warn-bg: #fff5e4;
+      --warn-fg: #9c6216;
       --shadow-card: 0 10px 28px rgba(87, 61, 50, 0.08);
     }
 
@@ -51,6 +53,10 @@
       box-shadow: var(--shadow-card);
       overflow: hidden;
       position: relative;
+    }
+
+    .print-only-header {
+      display: none;
     }
 
     .header-area {
@@ -350,6 +356,37 @@
       padding: 14px;
     }
 
+    .interval-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1.5px solid var(--border-soft);
+      margin-bottom: 12px;
+      font-size: 12.5px;
+    }
+
+    .interval-banner.due {
+      background: var(--warn-bg);
+      border-color: #f0c98a;
+      color: var(--warn-fg);
+      font-weight: 700;
+    }
+
+    .interval-select {
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 3px 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brown-dark);
+      background: #fffdfb;
+    }
+
     .summary-card {
       background: linear-gradient(135deg, #fdf3f2 0%, #faf0eb 100%);
       border: 1.5px solid var(--pink-mid);
@@ -524,6 +561,38 @@
       background: #fff;
     }
 
+    .behavior-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+      align-items: center;
+    }
+
+    .behavior-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--brown-muted);
+      margin-right: 2px;
+    }
+
+    .behavior-chip {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background: #fcf7f5;
+      color: var(--brown-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .behavior-chip.selected {
+      background: var(--pink-mid);
+      border-color: var(--pink-dark);
+    }
+
     .quick-ml-row {
       display: flex;
       flex-wrap: wrap;
@@ -551,6 +620,35 @@
       background: #f5f0ee;
       border-color: var(--border-soft);
       color: var(--brown-muted);
+    }
+
+    .diaper-quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    .diaper-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .diaper-btn {
+      appearance: none;
+      border: 1px solid #d5e5ee;
+      background: #f2f8fc;
+      color: #2f6482;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 10px;
+      cursor: pointer;
     }
 
     .add-entry-btn {
@@ -626,12 +724,12 @@
     }
 
     .paper-table tbody td {
-      height: 36px;
-      padding: 5px 6px;
+      min-height: 36px;
+      padding: 6px 6px;
       border-bottom: 1px solid var(--border-grid);
       border-right: 1.5px solid var(--border-grid);
       text-align: center;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--brown-dark);
       vertical-align: middle;
@@ -652,6 +750,17 @@
 
     .paper-table tbody tr.weight-only-row {
       background: #fdf9f6;
+    }
+
+    .paper-table tbody tr.diaper-row {
+      background: #f5fafe;
+    }
+
+    .note-sub {
+      font-size: 10.5px;
+      color: var(--brown-muted);
+      font-weight: 600;
+      margin-top: 2px;
     }
 
     .author-tag {
@@ -695,9 +804,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--brown-dark);
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .overview-list {
@@ -745,7 +856,6 @@
       color: var(--pink-dark);
     }
 
-    /* Weight Curve View */
     .curve-header-card {
       background: #fff;
       border: 1.5px solid var(--border-soft);
@@ -957,6 +1067,47 @@
       border-color: var(--border-soft);
     }
 
+    .ped-card {
+      background: #fff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .ped-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 440px) {
+      .ped-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ped-box {
+      background: #fdf8f6;
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 10px;
+    }
+
+    .ped-box .k {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brown-muted);
+    }
+
+    .ped-box .v {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--brown-dark);
+      margin-top: 2px;
+    }
+
     .sheet-footer {
       padding: 14px;
       text-align: center;
@@ -1049,15 +1200,106 @@
       margin-top: 8px;
     }
 
+    /* Clean & Complete Print Styles */
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+
     @media print {
-      body { background: #fff; padding: 0; }
-      .app-sheet { box-shadow: none; border: none; max-width: 100%; }
-      .toolbar-row, .day-nav-section, .entry-box, .row-actions, .status-strip, .mode-switch { display: none !important; }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #fff !important;
+        background-image: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        color: #2b1d17 !important;
+      }
+
+      .app-sheet {
+        max-width: 100% !important;
+        width: 100% !important;
+        border: 1.5px solid #c9b5ad !important;
+        border-radius: 14px !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        overflow: visible !important;
+      }
+
+      .print-only-header {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: baseline;
+        padding: 12px 16px 8px;
+        border-bottom: 1.5px solid #e5d4cd;
+        background: #fdf6f4 !important;
+      }
+
+      .print-brand {
+        font-family: "Snell Roundhand", "Brush Script MT", Georgia, serif;
+        font-size: 26px;
+        font-weight: 700;
+        color: #573d32;
+      }
+
+      .print-meta {
+        text-align: right;
+        font-size: 11.5px;
+        color: #6f584f;
+        font-weight: 600;
+      }
+
+      .header-area,
+      .day-nav-section,
+      .interval-banner,
+      .entry-box,
+      .row-actions,
+      .curve-actions-top,
+      .curve-mode-switch,
+      .sheet-footer,
+      .modal-backdrop {
+        display: none !important;
+      }
+
+      .main-content {
+        padding: 12px 14px !important;
+      }
+
+      .summary-card,
+      .paper-table-wrap,
+      .curve-header-card,
+      .chart-card,
+      .ped-card,
+      .overview-card,
+      .weigh-row-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .paper-table tbody tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .paper-table tbody td {
+        padding: 5px 6px !important;
+        font-size: 12px !important;
+      }
     }
   </style>
 </head>
 <body>
   <div class="app-sheet">
+    <div class="print-only-header" id="printHeader">
+      <div class="print-brand">Trinkprotokoll</div>
+      <div class="print-meta" id="printMetaText">Gedruckt am 04.12.2026</div>
+    </div>
+
     <header class="header-area">
       <div class="hearts-bar">
         <span class="heart-pink">♥</span>
@@ -1132,12 +1374,13 @@
       <div class="toolbar-row">
         <button type="button" class="tool-btn active" id="btnViewSingle" onclick="switchView('single')">📅 Einzeltag</button>
         <button type="button" class="tool-btn" id="btnViewOverview" onclick="switchView('overview')">📋 Alle Tage</button>
-        <button type="button" class="tool-btn" id="btnViewCurve" onclick="switchView('curve')">📈 Gewichtskurve</button>
+        <button type="button" class="tool-btn" id="btnViewCurve" onclick="switchView('curve')">📈 Kurve</button>
+        <button type="button" class="tool-btn" id="btnViewPed" onclick="switchView('ped')">🩺 7-Tage</button>
         <button type="button" class="tool-btn fb-btn" id="btnFirebase" onclick="openFirebaseModal()">☁️ Firebase</button>
         <button type="button" class="tool-btn" onclick="exportBackupJSON()">💾 Backup</button>
         <button type="button" class="tool-btn" onclick="triggerImportJSON()">📂 Laden</button>
         <button type="button" class="tool-btn" onclick="exportCurrentCSV()">📊 CSV</button>
-        <button type="button" class="tool-btn" onclick="window.print()">🖨️</button>
+        <button type="button" class="tool-btn" onclick="handlePrint()">🖨️ Drucken</button>
         <input type="file" id="importFileInput" accept=".json,application/json" style="display:none" />
       </div>
     </header>
@@ -1157,6 +1400,21 @@
 
     <!-- SINGLE DAY VIEW -->
     <main class="main-content" id="singleDayView">
+      <div class="interval-banner" id="intervalBanner">
+        <span id="lastBottleText">🍼 Letzte Flasche: noch kein Eintrag</span>
+        <label style="display:inline-flex; align-items:center; gap:5px; color:var(--brown-muted); font-weight:600;">
+          Hinweis alle:
+          <select class="interval-select" id="intervalHoursSelect" onchange="changeReminderInterval()">
+            <option value="0">Aus</option>
+            <option value="2">2 Std.</option>
+            <option value="2.5">2,5 Std.</option>
+            <option value="3" selected>3 Std.</option>
+            <option value="3.5">3,5 Std.</option>
+            <option value="4">4 Std.</option>
+          </select>
+        </label>
+      </div>
+
       <section class="summary-card">
         <div class="summary-grid">
           <div class="stat-box">
@@ -1215,6 +1473,15 @@
           </div>
         </div>
 
+        <div class="behavior-row" id="behaviorRow">
+          <span class="behavior-label">Trinkverhalten / Rest:</span>
+          <button type="button" class="behavior-chip" data-beh="Leer getrunken" onclick="toggleBehavior('Leer getrunken')">Leer getrunken</button>
+          <button type="button" class="behavior-chip" data-beh="Rest geblieben" onclick="toggleBehavior('Rest geblieben')">Rest geblieben</button>
+          <button type="button" class="behavior-chip" data-beh="Wach" onclick="toggleBehavior('Wach')">Wach</button>
+          <button type="button" class="behavior-chip" data-beh="Schläfrig" onclick="toggleBehavior('Schläfrig')">Schläfrig</button>
+          <button type="button" class="behavior-chip" data-beh="Wenig" onclick="toggleBehavior('Wenig')">Wenig</button>
+        </div>
+
         <div class="quick-ml-row" id="quickMlRow">
           <button type="button" class="chip-btn" onclick="addQuickMl(10)">+10 ml</button>
           <button type="button" class="chip-btn" onclick="addQuickMl(30)">+30 ml</button>
@@ -1229,6 +1496,15 @@
         <button type="button" class="add-entry-btn" id="btnAddEntry" onclick="handleSaveEntry()">
           ♡ Eintrag speichern ♡
         </button>
+
+        <div class="diaper-quick-bar">
+          <span style="font-size:11.5px; font-weight:700; color:var(--brown-muted);">Schnell-Windel (aktuelle Uhrzeit):</span>
+          <div class="diaper-btns">
+            <button type="button" class="diaper-btn" onclick="addQuickDiaper('Nass')">💧 Nass</button>
+            <button type="button" class="diaper-btn" onclick="addQuickDiaper('Stuhl')">💩 Stuhl</button>
+            <button type="button" class="diaper-btn" onclick="addQuickDiaper('Nass + Stuhl')">💧💩 Beides</button>
+          </div>
+        </div>
 
         <div class="feedback-banner" id="feedbackBanner"></div>
       </section>
@@ -1246,8 +1522,8 @@
           <tbody id="protocolTableBody"></tbody>
         </table>
         <div class="table-footer-total">
-          <span>Gesamt an diesem Tag:</span>
           <span id="tableFooterSum">0 ml (0 Flaschen)</span>
+          <span id="tableFooterDiapers">Windeln: 0</span>
         </div>
       </section>
     </main>
@@ -1314,6 +1590,43 @@
       </section>
     </main>
 
+    <!-- PEDIATRICIAN 7-DAY SUMMARY VIEW -->
+    <main class="main-content" id="pedView" style="display: none;">
+      <section class="ped-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div>
+            <h2 style="margin:0; font-size:18px; color:var(--brown-dark);">🩺 Kinderarzt-Übersicht (7 Tage)</h2>
+            <div style="font-size:12px; color:var(--brown-muted);" id="pedBabyLine">Kompakte Auswertung der letzten erfassten Tage</div>
+          </div>
+          <button type="button" class="tool-btn" onclick="handlePrint()">🖨️ Drucken</button>
+        </div>
+
+        <div class="ped-grid">
+          <div class="ped-box">
+            <div class="k">Ø Trinkmenge / Tag</div>
+            <div class="v" id="pedAvgDayMl">0 ml</div>
+          </div>
+          <div class="ped-box">
+            <div class="k">Ø Menge / Flasche</div>
+            <div class="v" id="pedAvgBottleMl">0 ml</div>
+          </div>
+          <div class="ped-box">
+            <div class="k">Ø Windeln / Tag</div>
+            <div class="v" id="pedAvgDiapers">0</div>
+          </div>
+          <div class="ped-box">
+            <div class="k">Gewichtsverlauf</div>
+            <div class="v" id="pedWeightDiff">—</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ped-card">
+        <h3 style="margin:0 0 8px; font-size:14px; color:var(--brown-dark);">Tageswerte im Überblick</h3>
+        <div class="overview-list" id="pedDaysList"></div>
+      </section>
+    </main>
+
     <footer class="sheet-footer">
       <div class="hearts-bar" style="margin-bottom:4px;">
         <span class="heart-brown">♥</span>
@@ -1350,7 +1663,7 @@
   <div class="modal-backdrop" id="userModal">
     <div class="modal-card">
       <h3>👤 Wer trägt ein?</h3>
-      <p>Dein Name wird bei jedem neuen Flaschen- und Gewichtseintrag angezeigt, damit ihr sofort seht, wer was eingetragen hat.</p>
+      <p>Dein Name wird bei jedem neuen Flaschen-, Windel- und Gewichtseintrag angezeigt, damit ihr sofort seht, wer was eingetragen hat.</p>
       <div class="field-group">
         <label for="userNameInput">Dein Name</label>
         <input type="text" id="userNameInput" maxlength="24" placeholder="z. B. Mama, Papa, Oma..." />
@@ -1372,7 +1685,7 @@
   <div class="modal-backdrop" id="firebaseModal">
     <div class="modal-card">
       <h3>☁️ Firebase Cloud-Sync</h3>
-      <p>Verbinde deine Firebase Realtime Database, um alle Tage und Flaschen zwischen mehreren Geräten zu synchronisieren.</p>
+      <p>Verbinde deine Firebase Realtime Database, um alle Tage und Einträge mit Konflikt-Schutz zwischen mehreren Geräten zu synchronisieren.</p>
       <div class="field-group" style="margin-bottom:10px;">
         <label for="fbUrlInput">Firebase Realtime Database URL *</label>
         <input type="url" id="fbUrlInput" placeholder="https://dein-projekt-default-rtdb.europe-west1.firebasedatabase.app/" />
@@ -1485,8 +1798,9 @@
       };
     })();
 
-    const STORAGE_KEY = "baby_trinkprotokoll_data_v5";
+    const STORAGE_KEY = "baby_trinkprotokoll_data_v6";
     const LEGACY_KEYS = [
+      "baby_trinkprotokoll_data_v5",
       "baby_trinkprotokoll_data_v4",
       "baby_trinkprotokoll_data_v3",
       "baby_trinkprotokoll_data_v2",
@@ -1512,6 +1826,7 @@
 
     let appState = {
       dailyGoal: 750,
+      reminderHours: 3,
       userName: "Mama",
       activeDate: getTodayISO(),
       curveMode: "preterm",
@@ -1531,6 +1846,7 @@
 
     let currentView = "single";
     let entryMode = "bottle";
+    let selectedBehavior = "";
     let editingEntryId = null;
     let isSyncing = false;
 
@@ -1544,16 +1860,27 @@
 
       return list
         .filter(item => item && typeof item === "object")
-        .map((item, index) => ({
-          id: String(item.id || `e_${index}_${Date.now()}`),
-          type: item.type === "weight" || (!item.ml && item.weight) ? "weight" : "bottle",
-          time: String(item.time || "00:00"),
-          ml: Number(item.ml) > 0 ? Number(item.ml) : 0,
-          weight: item.weight ? String(item.weight).trim() : "",
-          note: item.note ? String(item.note).trim() : "",
-          author: item.author ? String(item.author).trim() : "Mama",
-          createdAt: Number(item.createdAt) || index
-        }));
+        .map((item, index) => {
+          let inferredType = item.type;
+          if (!inferredType) {
+            if (item.diaper) inferredType = "diaper";
+            else if (!item.ml && item.weight) inferredType = "weight";
+            else inferredType = "bottle";
+          }
+          return {
+            id: String(item.id || `e_${index}_${Date.now()}`),
+            type: inferredType,
+            time: String(item.time || "00:00"),
+            ml: Number(item.ml) > 0 ? Number(item.ml) : 0,
+            weight: item.weight ? String(item.weight).trim() : "",
+            diaper: item.diaper ? String(item.diaper).trim() : "",
+            behavior: item.behavior ? String(item.behavior).trim() : "",
+            note: item.note ? String(item.note).trim() : "",
+            author: item.author ? String(item.author).trim() : "Mama",
+            createdAt: Number(item.createdAt) || index,
+            updatedAt: Number(item.updatedAt || item.createdAt) || index
+          };
+        });
     }
 
     function normalizeDaysObject(rawDays) {
@@ -1568,6 +1895,38 @@
         }
       });
       return cleanDays;
+    }
+
+    function mergeDaysObjects(localDays, remoteDays) {
+      const merged = {};
+      const allDates = new Set([
+        ...Object.keys(localDays || {}),
+        ...Object.keys(remoteDays || {})
+      ]);
+
+      allDates.forEach(dateKey => {
+        const locList = normalizeEntries(localDays?.[dateKey]?.entries);
+        const remList = normalizeEntries(remoteDays?.[dateKey]?.entries);
+        const byId = new Map();
+
+        locList.forEach(item => byId.set(item.id, item));
+        remList.forEach(remItem => {
+          const existing = byId.get(remItem.id);
+          if (!existing) {
+            byId.set(remItem.id, remItem);
+          } else {
+            const remTs = Number(remItem.updatedAt || remItem.createdAt || 0);
+            const locTs = Number(existing.updatedAt || existing.createdAt || 0);
+            if (remTs >= locTs) {
+              byId.set(remItem.id, remItem);
+            }
+          }
+        });
+
+        merged[dateKey] = { entries: Array.from(byId.values()) };
+      });
+
+      return merged;
     }
 
     function ensureDayExists(dateStr) {
@@ -1600,6 +1959,9 @@
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === "object") {
             appState.dailyGoal = Number(parsed.dailyGoal) || 750;
+            if (parsed.reminderHours !== undefined) {
+              appState.reminderHours = Number(parsed.reminderHours);
+            }
             appState.userName = (parsed.userName || "Mama").trim() || "Mama";
             appState.days = normalizeDaysObject(parsed.days);
             appState.activeDate = parsed.activeDate || getTodayISO();
@@ -1677,26 +2039,24 @@
 
         if (remoteData && typeof remoteData === "object") {
           const remoteDays = normalizeDaysObject(remoteData.days);
-          const localHasData = hasAnyEntries(appState.days);
-          const remoteHasData = hasAnyEntries(remoteDays);
+          const mergedDays = mergeDaysObjects(appState.days, remoteDays);
 
-          if (remoteHasData) {
-            appState.days = remoteDays;
-            if (remoteData.dailyGoal && Number(remoteData.dailyGoal) >= 50) {
-              appState.dailyGoal = Number(remoteData.dailyGoal);
-            }
-            if (remoteData.baby && typeof remoteData.baby === "object") {
-              appState.baby = { ...appState.baby, ...remoteData.baby };
-            }
-            if (!appState.days[appState.activeDate]) {
-              const sorted = Object.keys(appState.days).sort((a, b) => a.localeCompare(b));
-              appState.activeDate = sorted[sorted.length - 1] || getTodayISO();
-            }
-            ensureDayExists(appState.activeDate);
-            saveStateLocally();
-            renderAll();
-          } else if (localHasData) {
+          const beforeStr = JSON.stringify(appState.days);
+          const afterStr = JSON.stringify(mergedDays);
+
+          appState.days = mergedDays;
+          if (remoteData.dailyGoal && Number(remoteData.dailyGoal) >= 50) {
+            appState.dailyGoal = Number(remoteData.dailyGoal);
+          }
+          if (remoteData.baby && typeof remoteData.baby === "object") {
+            appState.baby = { ...appState.baby, ...remoteData.baby };
+          }
+          ensureDayExists(appState.activeDate);
+          saveStateLocally();
+
+          if (beforeStr !== afterStr) {
             await pushToFirebase();
+            renderAll();
           }
         } else if (remoteData === null && hasAnyEntries(appState.days)) {
           await pushToFirebase();
@@ -1752,16 +2112,13 @@
       if (!weightStr) return null;
       const cleaned = String(weightStr).toLowerCase().replace(/\s+/g, "").replace(/g$/i, "");
       if (!cleaned) return null;
-      // e.g. "2.370" or "2,370" or "2370" or "2.37kg"
       const hasKg = cleaned.includes("kg");
       const numStr = cleaned.replace(/kg$/i, "").replace(",", ".");
       const parts = numStr.split(".");
       let val = NaN;
       if (parts.length > 2) {
-        // German thousands separator like 2.370.000 -> join
         val = Number(numStr.replace(/\./g, ""));
       } else if (parts.length === 2 && !hasKg && parts[1].length === 3 && Number(parts[0]) < 20) {
-        // e.g. 2.370 g -> 2370 g
         val = Number(parts[0] + parts[1]);
       } else {
         val = Number(numStr);
@@ -1800,12 +2157,93 @@
       });
     }
 
+    function handlePrint() {
+      const now = new Date();
+      const dateStr = formatDateDE(getTodayISO());
+      const timeStr = getCurrentTimeHHMM();
+      let sectionLabel = "Tagesprotokoll";
+      if (currentView === "single") {
+        sectionLabel = `Tag: ${formatDateDE(appState.activeDate)}`;
+      } else if (currentView === "overview") {
+        sectionLabel = "Alle Tage";
+      } else if (currentView === "curve") {
+        sectionLabel = `Gewichtskurve – ${appState.baby.name}`;
+      } else if (currentView === "ped") {
+        sectionLabel = `7-Tage-Übersicht – ${appState.baby.name}`;
+      }
+      document.getElementById("printMetaText").textContent =
+        `${sectionLabel} • Stand: ${dateStr}, ${timeStr} Uhr`;
+      window.print();
+    }
+
+    function renderLastBottleBanner() {
+      const banner = document.getElementById("intervalBanner");
+      const textEl = document.getElementById("lastBottleText");
+      const dates = getSortedDatesAscending();
+      let lastBottle = null;
+
+      for (let i = dates.length - 1; i >= 0; i--) {
+        const d = dates[i];
+        const sorted = getSortedEntriesAscending(appState.days[d]?.entries);
+        for (let j = sorted.length - 1; j >= 0; j--) {
+          if ((Number(sorted[j].ml) || 0) > 0) {
+            lastBottle = { date: d, time: sorted[j].time || "00:00", ml: sorted[j].ml };
+            break;
+          }
+        }
+        if (lastBottle) break;
+      }
+
+      banner.classList.remove("due");
+      if (!lastBottle) {
+        textEl.textContent = "🍼 Letzte Flasche: noch kein Eintrag";
+        return;
+      }
+
+      const [hh, mm] = lastBottle.time.split(":").map(n => parseInt(n, 10) || 0);
+      const [yy, mo, dd] = lastBottle.date.split("-").map(n => parseInt(n, 10) || 0);
+      const dt = new Date(yy, mo - 1, dd, hh, mm, 0);
+      const diffMins = Math.max(0, Math.floor((Date.now() - dt.getTime()) / 60000));
+
+      let elapsedStr = "";
+      if (diffMins < 60) {
+        elapsedStr = `vor ${diffMins} Min.`;
+      } else {
+        const h = Math.floor(diffMins / 60);
+        const m = diffMins % 60;
+        elapsedStr = `vor ${h} Std. ${m > 0 ? m + " Min." : ""}`.trim();
+      }
+
+      const intervalH = Number(appState.reminderHours) || 0;
+      const isDue = intervalH > 0 && diffMins >= intervalH * 60;
+      if (isDue) {
+        banner.classList.add("due");
+        textEl.textContent = `⏰ Letzte Flasche (${lastBottle.ml} ml) ${elapsedStr} – Trinkzeit erreicht!`;
+      } else {
+        textEl.textContent = `🍼 Letzte Flasche (${lastBottle.ml} ml, ${lastBottle.time}): ${elapsedStr}`;
+      }
+    }
+
+    function changeReminderInterval() {
+      appState.reminderHours = Number(document.getElementById("intervalHoursSelect").value) || 0;
+      saveStateLocally();
+      renderLastBottleBanner();
+    }
+
+    function toggleBehavior(beh) {
+      selectedBehavior = selectedBehavior === beh ? "" : beh;
+      document.querySelectorAll(".behavior-chip").forEach(btn => {
+        btn.classList.toggle("selected", btn.getAttribute("data-beh") === selectedBehavior);
+      });
+    }
+
     function setEntryMode(mode) {
       entryMode = mode;
       const bottleBtn = document.getElementById("modeBottleBtn");
       const weightBtn = document.getElementById("modeWeightBtn");
       const bottleGroup = document.getElementById("bottleFieldGroup");
       const quickRow = document.getElementById("quickMlRow");
+      const behRow = document.getElementById("behaviorRow");
       const grid = document.getElementById("entryInputGrid");
       const weightLabel = document.getElementById("weightFieldLabel");
 
@@ -1814,6 +2252,7 @@
         weightBtn.classList.add("active");
         bottleGroup.style.display = "none";
         quickRow.style.display = "none";
+        behRow.style.display = "none";
         grid.classList.add("weight-only");
         weightLabel.textContent = "Gewicht (z. B. 2.370 g) *";
       } else {
@@ -1821,6 +2260,7 @@
         bottleBtn.classList.add("active");
         bottleGroup.style.display = "flex";
         quickRow.style.display = "flex";
+        behRow.style.display = "flex";
         grid.classList.remove("weight-only");
         weightLabel.textContent = "Gewicht (optional)";
       }
@@ -1847,6 +2287,29 @@
       }, 3200);
     }
 
+    function addQuickDiaper(kind) {
+      ensureDayExists(appState.activeDate);
+      const nowTime = getCurrentTimeHHMM();
+      const ts = Date.now();
+      appState.days[appState.activeDate].entries.push({
+        id: "d_" + ts + "_" + Math.random().toString(36).slice(2, 6),
+        type: "diaper",
+        time: nowTime,
+        ml: 0,
+        weight: "",
+        diaper: kind,
+        behavior: "",
+        note: "",
+        author: appState.userName,
+        createdAt: ts,
+        updatedAt: ts
+      });
+      showFeedback(`Windel (${kind}) um ${nowTime} von ${appState.userName} eingetragen!`);
+      saveStateLocally();
+      pushToFirebase();
+      renderAll();
+    }
+
     function handleSaveEntry() {
       const timeVal = document.getElementById("inputTime").value || getCurrentTimeHHMM();
       const mlRaw = document.getElementById("inputMl").value;
@@ -1870,6 +2333,7 @@
 
       ensureDayExists(appState.activeDate);
       const dayObj = appState.days[appState.activeDate];
+      const nowTs = Date.now();
 
       if (editingEntryId) {
         const idx = dayObj.entries.findIndex(e => e.id === editingEntryId);
@@ -1880,7 +2344,9 @@
             time: timeVal,
             ml: entryMode === "bottle" ? mlVal : 0,
             weight: weightVal,
-            author: appState.userName
+            behavior: entryMode === "bottle" ? selectedBehavior : "",
+            author: appState.userName,
+            updatedAt: nowTs
           };
         }
         editingEntryId = null;
@@ -1889,13 +2355,17 @@
         showFeedback("Eintrag aktualisiert!");
       } else {
         const newEntry = {
-          id: "e_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          id: "e_" + nowTs + "_" + Math.random().toString(36).slice(2, 6),
           type: entryMode,
           time: timeVal,
           ml: entryMode === "bottle" ? mlVal : 0,
           weight: weightVal,
+          diaper: "",
+          behavior: entryMode === "bottle" ? selectedBehavior : "",
+          note: "",
           author: appState.userName,
-          createdAt: Date.now()
+          createdAt: nowTs,
+          updatedAt: nowTs
         };
         dayObj.entries.push(newEntry);
         showFeedback(
@@ -1908,6 +2378,8 @@
       document.getElementById("inputMl").value = "";
       document.getElementById("inputWeight").value = "";
       document.getElementById("inputTime").value = getCurrentTimeHHMM();
+      selectedBehavior = "";
+      document.querySelectorAll(".behavior-chip").forEach(btn => btn.classList.remove("selected"));
 
       saveStateLocally();
       pushToFirebase();
@@ -1927,6 +2399,10 @@
       document.getElementById("inputTime").value = entry.time || getCurrentTimeHHMM();
       document.getElementById("inputMl").value = entry.ml > 0 ? entry.ml : "";
       document.getElementById("inputWeight").value = entry.weight || "";
+      selectedBehavior = entry.behavior || "";
+      document.querySelectorAll(".behavior-chip").forEach(btn => {
+        btn.classList.toggle("selected", btn.getAttribute("data-beh") === selectedBehavior);
+      });
       document.getElementById("btnAddEntry").textContent = "✓ Änderung speichern";
       document.getElementById("entryFormHeading").textContent = "Eintrag bearbeiten";
       document.getElementById("entryInputGrid").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1972,20 +2448,24 @@
       const singleEl = document.getElementById("singleDayView");
       const overEl = document.getElementById("overviewView");
       const curveEl = document.getElementById("curveView");
+      const pedEl = document.getElementById("pedView");
       const navEl = document.getElementById("dayNavSection");
 
       const btnS = document.getElementById("btnViewSingle");
       const btnO = document.getElementById("btnViewOverview");
       const btnC = document.getElementById("btnViewCurve");
+      const btnP = document.getElementById("btnViewPed");
 
       singleEl.style.display = "none";
       overEl.style.display = "none";
       curveEl.style.display = "none";
+      pedEl.style.display = "none";
       navEl.style.display = "none";
 
       btnS.classList.remove("active");
       btnO.classList.remove("active");
       btnC.classList.remove("active");
+      btnP.classList.remove("active");
 
       if (view === "overview") {
         overEl.style.display = "block";
@@ -1995,6 +2475,10 @@
         curveEl.style.display = "block";
         btnC.classList.add("active");
         renderWeightCurve();
+      } else if (view === "ped") {
+        pedEl.style.display = "block";
+        btnP.classList.add("active");
+        renderPediatricianView();
       } else {
         navEl.style.display = "block";
         singleEl.style.display = "block";
@@ -2002,7 +2486,6 @@
       }
     }
 
-    // Weight Curve Helpers & Modals
     function setCurveMode(mode) {
       appState.curveMode = mode;
       document.getElementById("btnCurvePreterm").classList.toggle("active", mode === "preterm");
@@ -2033,15 +2516,19 @@
       }
 
       ensureDayExists(dateVal);
+      const ts = Date.now();
       appState.days[dateVal].entries.push({
-        id: "w_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        id: "w_" + ts + "_" + Math.random().toString(36).slice(2, 6),
         type: "weight",
         time: getCurrentTimeHHMM(),
         ml: 0,
         weight: formatGramsDE(grams),
+        diaper: "",
+        behavior: "",
         note: note,
         author: appState.userName,
-        createdAt: Date.now()
+        createdAt: ts,
+        updatedAt: ts
       });
 
       closeWeighModal();
@@ -2163,7 +2650,6 @@
       corrAgeEl.textContent = `${corrW}+${corrD} SSW`;
       chronoAgeEl.textContent = chronoFmt.text;
 
-      // Render weigh history list (newest first or chronological - let's show newest first with clear date & gain)
       listEl.innerHTML = "";
       for (let i = points.length - 1; i >= 0; i--) {
         const pt = points[i];
@@ -2233,8 +2719,6 @@
       }
 
       let svgContent = "";
-
-      // Horizontal grid lines & Y labels
       const steps = 4;
       for (let i = 0; i <= steps; i++) {
         const frac = i / steps;
@@ -2259,13 +2743,11 @@
         return { x, y, pt };
       });
 
-      // Reference percentile guide lines
       const pTop = coords.map(c => `${c.x.toFixed(1)},${Math.max(padT + 4, c.y - 16).toFixed(1)}`).join(" ");
       const pBot = coords.map(c => `${c.x.toFixed(1)},${Math.min(padT + plotH - 4, c.y + 16).toFixed(1)}`).join(" ");
       svgContent += `<polyline points="${pTop}" fill="none" stroke="#d8c8c0" stroke-dasharray="5 4" stroke-width="1.3"/>`;
       svgContent += `<polyline points="${pBot}" fill="none" stroke="#d8c8c0" stroke-dasharray="5 4" stroke-width="1.3"/>`;
 
-      // Main weight line
       const linePts = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
       svgContent += `<polyline points="${linePts}" fill="none" stroke="#222629" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
 
@@ -2280,7 +2762,75 @@
       svg.innerHTML = svgContent;
     }
 
-    // New Day, User & Firebase Modals
+    function renderPediatricianView() {
+      const dates = getSortedDatesAscending().slice(-7);
+      const listEl = document.getElementById("pedDaysList");
+      document.getElementById("pedBabyLine").textContent =
+        `${appState.baby.name} • Auswertung der letzten ${dates.length} erfassten ${dates.length === 1 ? "Tag" : "Tage"}`;
+
+      if (dates.length === 0) {
+        document.getElementById("pedAvgDayMl").textContent = "0 ml";
+        document.getElementById("pedAvgBottleMl").textContent = "0 ml";
+        document.getElementById("pedAvgDiapers").textContent = "0";
+        document.getElementById("pedWeightDiff").textContent = "—";
+        listEl.innerHTML = "";
+        return;
+      }
+
+      let sumDayMl = 0;
+      let totalBottles = 0;
+      let totalBottleMl = 0;
+      let totalDiapers = 0;
+      const weightsFound = [];
+      listEl.innerHTML = "";
+
+      dates.forEach(d => {
+        const entries = getSortedEntriesAscending(appState.days[d]?.entries);
+        const bottles = entries.filter(e => (Number(e.ml) || 0) > 0);
+        const dayMl = bottles.reduce((s, e) => s + (Number(e.ml) || 0), 0);
+        const diapers = entries.filter(e => Boolean(e.diaper)).length;
+
+        sumDayMl += dayMl;
+        totalBottles += bottles.length;
+        totalBottleMl += dayMl;
+        totalDiapers += diapers;
+
+        entries.forEach(e => {
+          const g = parseWeightToGrams(e.weight);
+          if (g) weightsFound.push(g);
+        });
+
+        const info = getDayFriendlyLabel(d);
+        const card = document.createElement("div");
+        card.className = "overview-card";
+        card.onclick = () => selectDay(d);
+        card.innerHTML = `
+          <div class="overview-left">
+            <h4>${info.title === formatDateDE(d) ? info.title : info.title + " • " + formatDateDE(d)}</h4>
+            <p>${bottles.length} Flaschen • ${diapers} Windeln</p>
+          </div>
+          <div class="overview-right">
+            <div class="overview-ml">${dayMl} ml</div>
+            <div style="font-size:11px; color:var(--brown-muted);">${bottles.length > 0 ? "Ø " + Math.round(dayMl / bottles.length) + " ml" : "—"}</div>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+
+      document.getElementById("pedAvgDayMl").textContent = `${Math.round(sumDayMl / dates.length)} ml`;
+      document.getElementById("pedAvgBottleMl").textContent = totalBottles > 0 ? `${Math.round(totalBottleMl / totalBottles)} ml` : "0 ml";
+      document.getElementById("pedAvgDiapers").textContent = (totalDiapers / dates.length).toFixed(1).replace(".", ",");
+
+      if (weightsFound.length >= 2) {
+        const diff = weightsFound[weightsFound.length - 1] - weightsFound[0];
+        document.getElementById("pedWeightDiff").textContent = `${diff >= 0 ? "+" : ""}${diff} g`;
+      } else if (weightsFound.length === 1) {
+        document.getElementById("pedWeightDiff").textContent = formatGramsDE(weightsFound[0]);
+      } else {
+        document.getElementById("pedWeightDiff").textContent = "—";
+      }
+    }
+
     function openNewDayModal() {
       const dates = getSortedDatesAscending();
       let suggested = getTodayISO();
@@ -2413,6 +2963,7 @@
       const totalMl = bottleEntries.reduce((sum, e) => sum + (Number(e.ml) || 0), 0);
       const bottleCount = bottleEntries.length;
       const avgMl = bottleCount > 0 ? Math.round(totalMl / bottleCount) : 0;
+      const diaperCount = entries.filter(e => Boolean(e.diaper)).length;
 
       let latestWeight = "—";
       for (let i = entries.length - 1; i >= 0; i--) {
@@ -2442,16 +2993,21 @@
         const tr = document.createElement("tr");
         if (i < entries.length) {
           const item = entries[i];
-          const isWeightOnly = !(Number(item.ml) > 0);
-          tr.className = isWeightOnly ? "weight-only-row" : "filled-row";
+          const isDiaperOnly = Boolean(item.diaper) && !(Number(item.ml) > 0) && !item.weight;
+          const isWeightOnly = !isDiaperOnly && !(Number(item.ml) > 0) && Boolean(item.weight);
+
+          tr.className = isDiaperOnly ? "diaper-row" : isWeightOnly ? "weight-only-row" : "filled-row";
 
           const authorHtml = item.author
             ? `<div><span class="author-tag">${escapeHtml(item.author)}</span></div>`
             : "";
 
-          const bottleCell = isWeightOnly
-            ? `<span style="color:var(--brown-muted);">—</span>`
-            : `<strong>${item.ml} ml</strong>`;
+          let bottleCell = `<span style="color:#c4b3ac;">—</span>`;
+          if (Number(item.ml) > 0) {
+            bottleCell = `<strong>${item.ml} ml</strong>` + (item.behavior ? `<div class="note-sub">${escapeHtml(item.behavior)}</div>` : "");
+          } else if (item.diaper) {
+            bottleCell = `<span style="color:#2f6482; font-weight:700;">Windel: ${escapeHtml(item.diaper)}</span>`;
+          }
 
           const weightCell = item.weight
             ? `<span>${isWeightOnly ? "⚖️ " : ""}${escapeHtml(item.weight)}</span>`
@@ -2479,7 +3035,11 @@
       }
 
       document.getElementById("tableFooterSum").textContent =
-        `${totalMl} ml (${bottleCount} ${bottleCount === 1 ? "Flasche" : "Flaschen"})`;
+        `Gesamt: ${totalMl} ml (${bottleCount} ${bottleCount === 1 ? "Flasche" : "Flaschen"})`;
+      document.getElementById("tableFooterDiapers").textContent =
+        `Windeln: ${diaperCount}`;
+
+      renderLastBottleBanner();
     }
 
     function renderOverview() {
@@ -2491,6 +3051,7 @@
         const entries = getSortedEntriesAscending(appState.days[d]?.entries);
         const bottles = entries.filter(e => (Number(e.ml) || 0) > 0);
         const totalMl = bottles.reduce((s, e) => s + (Number(e.ml) || 0), 0);
+        const diapers = entries.filter(e => Boolean(e.diaper)).length;
         const weights = entries.filter(e => e.weight && e.weight.trim());
         const lastWeight = weights.length > 0 ? weights[weights.length - 1].weight : "—";
         const info = getDayFriendlyLabel(d);
@@ -2501,7 +3062,7 @@
         card.innerHTML = `
           <div class="overview-left">
             <h4>${info.title === formatDateDE(d) ? info.title : info.title + " • " + formatDateDE(d)}</h4>
-            <p>${bottles.length} ${bottles.length === 1 ? "Flasche" : "Flaschen"} • Gewicht: ${escapeHtml(lastWeight)}</p>
+            <p>${bottles.length} Flaschen • ${diapers} Windeln • Gewicht: ${escapeHtml(lastWeight)}</p>
           </div>
           <div class="overview-right">
             <div class="overview-ml">${totalMl} ml</div>
@@ -2514,6 +3075,7 @@
 
     function renderAll() {
       document.getElementById("dailyGoalInput").value = appState.dailyGoal;
+      document.getElementById("intervalHoursSelect").value = String(appState.reminderHours ?? 3);
       document.getElementById("btnCurvePreterm").classList.toggle("active", appState.curveMode === "preterm");
       document.getElementById("btnCurveWho").classList.toggle("active", appState.curveMode === "who");
       renderHeaderUser();
@@ -2523,6 +3085,8 @@
         renderOverview();
       } else if (currentView === "curve") {
         renderWeightCurve();
+      } else if (currentView === "ped") {
+        renderPediatricianView();
       }
     }
 
@@ -2556,7 +3120,7 @@
         try {
           const parsed = JSON.parse(e.target.result);
           if (parsed && parsed.days) {
-            appState.days = normalizeDaysObject(parsed.days);
+            appState.days = mergeDaysObjects(appState.days, normalizeDaysObject(parsed.days));
             if (parsed.dailyGoal) appState.dailyGoal = Number(parsed.dailyGoal);
             if (parsed.baby && typeof parsed.baby === "object") {
               appState.baby = { ...appState.baby, ...parsed.baby };
@@ -2583,12 +3147,12 @@
 
     function exportCurrentCSV() {
       const dates = getSortedDatesAscending();
-      const lines = ["Datum;Uhrzeit;Flasche (ml);Gewicht;Eingetragen von"];
+      const lines = ["Datum;Uhrzeit;Flasche (ml);Verhalten/Rest;Gewicht;Windel;Eingetragen von"];
       dates.forEach(d => {
         const entries = getSortedEntriesAscending(appState.days[d]?.entries);
         entries.forEach(e => {
           lines.push(
-            `${formatDateDE(d)};${e.time || ""};${e.ml > 0 ? e.ml : ""};${e.weight || ""};${e.author || ""}`
+            `${formatDateDE(d)};${e.time || ""};${e.ml > 0 ? e.ml : ""};${e.behavior || ""};${e.weight || ""};${e.diaper || ""};${e.author || ""}`
           );
         });
       });
@@ -2616,6 +3180,9 @@
     renderAll();
     updateStatusBadge("local-ok");
     pullFromFirebase(false);
+    setInterval(() => {
+      if (currentView === "single") renderLastBottleBanner();
+    }, 60000);
   </script>
 </body>
 </html>
