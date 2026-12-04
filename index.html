@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Trinkprotokoll – Baby</title>
+  <title>Trinkprotokoll & Gewichtskurve</title>
   <style>
     :root {
       --bg-outer: #f5ebe6;
@@ -507,7 +507,7 @@
       color: var(--brown-muted);
     }
 
-    .field-group input {
+    .field-group input, .field-group select {
       width: 100%;
       padding: 9px 10px;
       border: 1.5px solid var(--border-soft);
@@ -518,7 +518,7 @@
       background: #fffdfb;
     }
 
-    .field-group input:focus {
+    .field-group input:focus, .field-group select:focus {
       outline: none;
       border-color: var(--pink-dark);
       background: #fff;
@@ -745,6 +745,218 @@
       color: var(--pink-dark);
     }
 
+    /* Weight Curve View */
+    .curve-header-card {
+      background: #fff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .curve-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .curve-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--brown-dark);
+    }
+
+    .curve-baby-meta {
+      font-size: 12.5px;
+      color: var(--brown-muted);
+      margin-top: 2px;
+    }
+
+    .curve-actions-top {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dark-pill-btn {
+      appearance: none;
+      border: none;
+      background: #222629;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .light-pill-btn {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background: #fdf6f3;
+      color: var(--brown-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .curve-mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #f6efec;
+      padding: 4px;
+      border-radius: 999px;
+      margin-top: 12px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .curve-mode-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--brown-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .curve-mode-btn.active {
+      background: #222629;
+      color: #fff;
+    }
+
+    .curve-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .curve-metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .curve-metric-box {
+      background: #fffdfb;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: left;
+    }
+
+    .curve-metric-label {
+      font-size: 11px;
+      color: var(--brown-muted);
+      font-weight: 700;
+    }
+
+    .curve-metric-main {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--brown-dark);
+      margin-top: 2px;
+    }
+
+    .curve-metric-sub {
+      font-size: 11.5px;
+      color: var(--green-ok);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .chart-card {
+      background: #fff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .chart-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--brown-muted);
+      letter-spacing: 0.4px;
+    }
+
+    .target-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--green-bg);
+      color: var(--green-ok);
+      border: 1px solid #c6e3d3;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .weigh-history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .weigh-row-card {
+      background: #fff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .weigh-row-left strong {
+      font-size: 15px;
+      color: var(--brown-dark);
+    }
+
+    .weigh-row-left .sub {
+      font-size: 11.5px;
+      color: var(--brown-muted);
+      margin-top: 2px;
+    }
+
+    .weigh-row-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gain-pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: var(--green-bg);
+      color: var(--green-ok);
+      border: 1px solid #c6e3d3;
+    }
+
+    .gain-pill.birth {
+      background: #f4efe9;
+      color: var(--brown-dark);
+      border-color: var(--border-soft);
+    }
+
     .sheet-footer {
       padding: 14px;
       text-align: center;
@@ -771,10 +983,12 @@
       background: var(--bg-paper);
       border: 2px solid var(--border-soft);
       border-radius: 22px;
-      max-width: 400px;
+      max-width: 410px;
       width: 100%;
       padding: 18px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .modal-card h3 {
@@ -916,9 +1130,10 @@
       </div>
 
       <div class="toolbar-row">
-        <button type="button" class="tool-btn fb-btn" id="btnFirebase" onclick="openFirebaseModal()">☁️ Firebase</button>
         <button type="button" class="tool-btn active" id="btnViewSingle" onclick="switchView('single')">📅 Einzeltag</button>
         <button type="button" class="tool-btn" id="btnViewOverview" onclick="switchView('overview')">📋 Alle Tage</button>
+        <button type="button" class="tool-btn" id="btnViewCurve" onclick="switchView('curve')">📈 Gewichtskurve</button>
+        <button type="button" class="tool-btn fb-btn" id="btnFirebase" onclick="openFirebaseModal()">☁️ Firebase</button>
         <button type="button" class="tool-btn" onclick="exportBackupJSON()">💾 Backup</button>
         <button type="button" class="tool-btn" onclick="triggerImportJSON()">📂 Laden</button>
         <button type="button" class="tool-btn" onclick="exportCurrentCSV()">📊 CSV</button>
@@ -932,7 +1147,7 @@
         <button type="button" class="nav-arrow-btn" id="btnPrevDay" onclick="navigateDay(-1)">◀ Zurück</button>
         <div class="current-day-headline">
           <span class="day-name" id="activeDayTitle">Heute</span>
-          <span class="day-sub" id="activeDaySub">02.12.2026</span>
+          <span class="day-sub" id="activeDaySub">04.12.2026</span>
         </div>
         <button type="button" class="nav-arrow-btn" id="btnNextDay" onclick="navigateDay(1)">Vor ▶</button>
       </div>
@@ -940,6 +1155,7 @@
       <div class="day-tabs-scroll" id="dayTabsContainer"></div>
     </nav>
 
+    <!-- SINGLE DAY VIEW -->
     <main class="main-content" id="singleDayView">
       <section class="summary-card">
         <div class="summary-grid">
@@ -995,7 +1211,7 @@
           </div>
           <div class="field-group">
             <label for="inputWeight" id="weightFieldLabel">Gewicht (optional)</label>
-            <input type="text" id="inputWeight" placeholder="z. B. 4.350 g" />
+            <input type="text" id="inputWeight" placeholder="z. B. 2.370 g" />
           </div>
         </div>
 
@@ -1036,12 +1252,66 @@
       </section>
     </main>
 
+    <!-- OVERVIEW OF ALL DAYS -->
     <main class="main-content" id="overviewView" style="display: none;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <h2 style="margin:0; font-size:17px; color:var(--brown-dark);">Alle Tage im Überblick</h2>
         <button type="button" class="new-day-btn" onclick="openNewDayModal()">+ Neuer Tag</button>
       </div>
       <div class="overview-list" id="overviewListContainer"></div>
+    </main>
+
+    <!-- WEIGHT CURVE VIEW -->
+    <main class="main-content" id="curveView" style="display: none;">
+      <section class="curve-header-card">
+        <div class="curve-top-bar">
+          <div>
+            <h2 class="curve-title">Gewichtskurve</h2>
+            <div class="curve-baby-meta" id="curveBabyMeta">Baby • Geb. 06.11.2026 (34+1 SSW)</div>
+          </div>
+          <div class="curve-actions-top">
+            <button type="button" class="light-pill-btn" onclick="openBabyProfileModal()">👶 Baby-Daten</button>
+            <button type="button" class="dark-pill-btn" onclick="openWeighModal()">+ Wiegen</button>
+          </div>
+        </div>
+
+        <div class="curve-mode-switch">
+          <button type="button" class="curve-mode-btn active" id="btnCurvePreterm" onclick="setCurveMode('preterm')">Frühgeborenen-Kurve</button>
+          <button type="button" class="curve-mode-btn" id="btnCurveWho" onclick="setCurveMode('who')">WHO-Kurve (0–12 M)</button>
+        </div>
+
+        <div class="curve-metrics-grid">
+          <div class="curve-metric-box">
+            <div class="curve-metric-label">Aktuell</div>
+            <div class="curve-metric-main" id="curveCurrentWeight">—</div>
+            <div class="curve-metric-sub" id="curveSinceBirth">—</div>
+          </div>
+          <div class="curve-metric-box">
+            <div class="curve-metric-label">Ø Zunahme</div>
+            <div class="curve-metric-main" id="curveAvgGain" style="color:var(--green-ok);">—</div>
+            <div class="curve-metric-sub" id="curveAvgWeek" style="color:var(--brown-muted);">—</div>
+          </div>
+          <div class="curve-metric-box">
+            <div class="curve-metric-label">Korr. Alter</div>
+            <div class="curve-metric-main" id="curveCorrAge">—</div>
+            <div class="curve-metric-sub" id="curveChronoAge" style="color:var(--brown-muted);">—</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chart-card">
+        <div class="target-badge">↗ Zielbereich: 25–45 g / Tag</div>
+        <div class="chart-header-row">
+          <span id="chartUnitLabel">(kg)</span>
+          <span id="chartSubtitleLabel">PERZENTILEN-KURVE</span>
+        </div>
+        <svg id="weightChartSvg" viewBox="0 0 600 230" width="100%" style="display:block; background:#fffdfb; border-radius:12px; border:1px solid var(--border-soft);"></svg>
+      </section>
+
+      <section>
+        <h3 style="margin:0 0 8px; font-size:14px; color:var(--brown-dark);">Wiege-Verlauf</h3>
+        <div class="weigh-history-list" id="weighHistoryList"></div>
+      </section>
     </main>
 
     <footer class="sheet-footer">
@@ -1120,6 +1390,60 @@
     </div>
   </div>
 
+  <!-- MODAL: ADD WEIGHT FOR CURVE -->
+  <div class="modal-backdrop" id="weighModal">
+    <div class="modal-card">
+      <h3>⚖️ Gewicht für Kurve eintragen</h3>
+      <p>Speichert das Gewicht für den gewählten Tag und aktualisiert die Gewichtskurve.</p>
+      <div class="field-group" style="margin-bottom:10px;">
+        <label for="weighDateInput">Datum</label>
+        <input type="date" id="weighDateInput" />
+      </div>
+      <div class="field-group" style="margin-bottom:10px;">
+        <label for="weighGramsInput">Gewicht in Gramm (g)</label>
+        <input type="number" id="weighGramsInput" min="300" max="20000" step="5" placeholder="z. B. 2370" />
+      </div>
+      <div class="field-group">
+        <label for="weighNoteInput">Notiz (optional, z. B. Geburt)</label>
+        <input type="text" id="weighNoteInput" placeholder="z. B. Geburt oder Kinderarzt" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" onclick="closeWeighModal()">Abbrechen</button>
+        <button type="button" class="btn-confirm" onclick="confirmAddWeight()">Speichern</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: BABY PROFILE -->
+  <div class="modal-backdrop" id="babyProfileModal">
+    <div class="modal-card">
+      <h3>👶 Baby-Daten für Kurve</h3>
+      <p>Für die Berechnung von korrigiertem Alter und SSW.</p>
+      <div class="field-group" style="margin-bottom:10px;">
+        <label for="babyNameInput">Name des Babys</label>
+        <input type="text" id="babyNameInput" maxlength="30" placeholder="z. B. Emma" />
+      </div>
+      <div class="field-group" style="margin-bottom:10px;">
+        <label for="babyBirthDateInput">Geburtsdatum</label>
+        <input type="date" id="babyBirthDateInput" />
+      </div>
+      <div class="input-grid" style="grid-template-columns:1fr 1fr;">
+        <div class="field-group">
+          <label for="babySswWeeksInput">SSW bei Geburt (Wochen)</label>
+          <input type="number" id="babySswWeeksInput" min="22" max="42" placeholder="z. B. 34" />
+        </div>
+        <div class="field-group">
+          <label for="babySswDaysInput">SSW bei Geburt (+ Tage)</label>
+          <input type="number" id="babySswDaysInput" min="0" max="6" placeholder="z. B. 1" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" onclick="closeBabyProfileModal()">Abbrechen</button>
+        <button type="button" class="btn-confirm" onclick="saveBabyProfile()">Speichern</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const SafeStorage = (() => {
       let memoryStore = {};
@@ -1161,8 +1485,9 @@
       };
     })();
 
-    const STORAGE_KEY = "baby_trinkprotokoll_data_v4";
+    const STORAGE_KEY = "baby_trinkprotokoll_data_v5";
     const LEGACY_KEYS = [
+      "baby_trinkprotokoll_data_v4",
       "baby_trinkprotokoll_data_v3",
       "baby_trinkprotokoll_data_v2",
       "baby_trinkprotokoll_data_v1",
@@ -1189,6 +1514,13 @@
       dailyGoal: 750,
       userName: "Mama",
       activeDate: getTodayISO(),
+      curveMode: "preterm",
+      baby: {
+        name: "Baby",
+        birthDate: "2026-11-06",
+        birthSswWeeks: 34,
+        birthSswDays: 1
+      },
       days: {},
       firebase: {
         url: DEFAULT_FB_URL,
@@ -1218,6 +1550,7 @@
           time: String(item.time || "00:00"),
           ml: Number(item.ml) > 0 ? Number(item.ml) : 0,
           weight: item.weight ? String(item.weight).trim() : "",
+          note: item.note ? String(item.note).trim() : "",
           author: item.author ? String(item.author).trim() : "Mama",
           createdAt: Number(item.createdAt) || index
         }));
@@ -1270,6 +1603,17 @@
             appState.userName = (parsed.userName || "Mama").trim() || "Mama";
             appState.days = normalizeDaysObject(parsed.days);
             appState.activeDate = parsed.activeDate || getTodayISO();
+            if (parsed.curveMode === "who" || parsed.curveMode === "preterm") {
+              appState.curveMode = parsed.curveMode;
+            }
+            if (parsed.baby && typeof parsed.baby === "object") {
+              appState.baby = {
+                name: (parsed.baby.name || "Baby").trim() || "Baby",
+                birthDate: parsed.baby.birthDate || "2026-11-06",
+                birthSswWeeks: Number(parsed.baby.birthSswWeeks) || 40,
+                birthSswDays: Number(parsed.baby.birthSswDays) || 0
+              };
+            }
             if (parsed.firebase && typeof parsed.firebase === "object") {
               appState.firebase.url = parsed.firebase.url || DEFAULT_FB_URL;
               appState.firebase.code = parsed.firebase.code || "baby-trinkprotokoll";
@@ -1304,6 +1648,7 @@
         updateStatusBadge("syncing");
         const payload = {
           dailyGoal: appState.dailyGoal,
+          baby: appState.baby,
           days: appState.days,
           updatedAt: Date.now()
         };
@@ -1340,6 +1685,9 @@
             if (remoteData.dailyGoal && Number(remoteData.dailyGoal) >= 50) {
               appState.dailyGoal = Number(remoteData.dailyGoal);
             }
+            if (remoteData.baby && typeof remoteData.baby === "object") {
+              appState.baby = { ...appState.baby, ...remoteData.baby };
+            }
             if (!appState.days[appState.activeDate]) {
               const sorted = Object.keys(appState.days).sort((a, b) => a.localeCompare(b));
               appState.activeDate = sorted[sorted.length - 1] || getTodayISO();
@@ -1348,7 +1696,6 @@
             saveStateLocally();
             renderAll();
           } else if (localHasData) {
-            // Remote has no entries yet, but local has entries -> upload local state
             await pushToFirebase();
           }
         } else if (remoteData === null && hasAnyEntries(appState.days)) {
@@ -1397,6 +1744,34 @@
       return `${parts[2]}.${parts[1]}.${parts[0]}`;
     }
 
+    function formatGramsDE(grams) {
+      return `${Math.round(grams).toLocaleString("de-DE")} g`;
+    }
+
+    function parseWeightToGrams(weightStr) {
+      if (!weightStr) return null;
+      const cleaned = String(weightStr).toLowerCase().replace(/\s+/g, "").replace(/g$/i, "");
+      if (!cleaned) return null;
+      // e.g. "2.370" or "2,370" or "2370" or "2.37kg"
+      const hasKg = cleaned.includes("kg");
+      const numStr = cleaned.replace(/kg$/i, "").replace(",", ".");
+      const parts = numStr.split(".");
+      let val = NaN;
+      if (parts.length > 2) {
+        // German thousands separator like 2.370.000 -> join
+        val = Number(numStr.replace(/\./g, ""));
+      } else if (parts.length === 2 && !hasKg && parts[1].length === 3 && Number(parts[0]) < 20) {
+        // e.g. 2.370 g -> 2370 g
+        val = Number(parts[0] + parts[1]);
+      } else {
+        val = Number(numStr);
+        if (hasKg || (val > 0 && val < 25)) {
+          val = val * 1000;
+        }
+      }
+      return Number.isFinite(val) && val > 100 && val < 30000 ? Math.round(val) : null;
+    }
+
     function getDayFriendlyLabel(dateStr) {
       const today = getTodayISO();
       const dToday = new Date(today + "T00:00:00");
@@ -1440,7 +1815,7 @@
         bottleGroup.style.display = "none";
         quickRow.style.display = "none";
         grid.classList.add("weight-only");
-        weightLabel.textContent = "Gewicht (z. B. 4.350 g) *";
+        weightLabel.textContent = "Gewicht (z. B. 2.370 g) *";
       } else {
         weightBtn.classList.remove("active");
         bottleBtn.classList.add("active");
@@ -1487,7 +1862,7 @@
         }
       } else {
         if (!weightVal) {
-          showFeedback("Bitte ein Gewicht eintragen (z. B. 4.350 g)!", true);
+          showFeedback("Bitte ein Gewicht eintragen (z. B. 2.370 g)!", true);
           document.getElementById("inputWeight").focus();
           return;
         }
@@ -1596,26 +1971,316 @@
       currentView = view;
       const singleEl = document.getElementById("singleDayView");
       const overEl = document.getElementById("overviewView");
+      const curveEl = document.getElementById("curveView");
       const navEl = document.getElementById("dayNavSection");
+
       const btnS = document.getElementById("btnViewSingle");
       const btnO = document.getElementById("btnViewOverview");
+      const btnC = document.getElementById("btnViewCurve");
+
+      singleEl.style.display = "none";
+      overEl.style.display = "none";
+      curveEl.style.display = "none";
+      navEl.style.display = "none";
+
+      btnS.classList.remove("active");
+      btnO.classList.remove("active");
+      btnC.classList.remove("active");
 
       if (view === "overview") {
-        singleEl.style.display = "none";
-        navEl.style.display = "none";
         overEl.style.display = "block";
         btnO.classList.add("active");
-        btnS.classList.remove("active");
         renderOverview();
+      } else if (view === "curve") {
+        curveEl.style.display = "block";
+        btnC.classList.add("active");
+        renderWeightCurve();
       } else {
-        overEl.style.display = "none";
         navEl.style.display = "block";
         singleEl.style.display = "block";
         btnS.classList.add("active");
-        btnO.classList.remove("active");
       }
     }
 
+    // Weight Curve Helpers & Modals
+    function setCurveMode(mode) {
+      appState.curveMode = mode;
+      document.getElementById("btnCurvePreterm").classList.toggle("active", mode === "preterm");
+      document.getElementById("btnCurveWho").classList.toggle("active", mode === "who");
+      saveStateLocally();
+      renderWeightCurve();
+    }
+
+    function openWeighModal() {
+      document.getElementById("weighDateInput").value = appState.activeDate || getTodayISO();
+      document.getElementById("weighGramsInput").value = "";
+      document.getElementById("weighNoteInput").value = "";
+      document.getElementById("weighModal").classList.add("open");
+    }
+
+    function closeWeighModal() {
+      document.getElementById("weighModal").classList.remove("open");
+    }
+
+    function confirmAddWeight() {
+      const dateVal = document.getElementById("weighDateInput").value || appState.activeDate;
+      const grams = parseInt(document.getElementById("weighGramsInput").value, 10);
+      const note = document.getElementById("weighNoteInput").value.trim();
+
+      if (!grams || grams < 300 || grams > 20000) {
+        alert("Bitte ein gültiges Gewicht in Gramm (z. B. 2370) eingeben.");
+        return;
+      }
+
+      ensureDayExists(dateVal);
+      appState.days[dateVal].entries.push({
+        id: "w_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        type: "weight",
+        time: getCurrentTimeHHMM(),
+        ml: 0,
+        weight: formatGramsDE(grams),
+        note: note,
+        author: appState.userName,
+        createdAt: Date.now()
+      });
+
+      closeWeighModal();
+      saveStateLocally();
+      pushToFirebase();
+      renderAll();
+      if (currentView === "curve") renderWeightCurve();
+    }
+
+    function openBabyProfileModal() {
+      document.getElementById("babyNameInput").value = appState.baby.name || "Baby";
+      document.getElementById("babyBirthDateInput").value = appState.baby.birthDate || "2026-11-06";
+      document.getElementById("babySswWeeksInput").value = appState.baby.birthSswWeeks ?? 34;
+      document.getElementById("babySswDaysInput").value = appState.baby.birthSswDays ?? 1;
+      document.getElementById("babyProfileModal").classList.add("open");
+    }
+
+    function closeBabyProfileModal() {
+      document.getElementById("babyProfileModal").classList.remove("open");
+    }
+
+    function saveBabyProfile() {
+      appState.baby.name = (document.getElementById("babyNameInput").value || "Baby").trim();
+      appState.baby.birthDate = document.getElementById("babyBirthDateInput").value || "2026-11-06";
+      appState.baby.birthSswWeeks = Math.max(22, Math.min(42, parseInt(document.getElementById("babySswWeeksInput").value, 10) || 40));
+      appState.baby.birthSswDays = Math.max(0, Math.min(6, parseInt(document.getElementById("babySswDaysInput").value, 10) || 0));
+      closeBabyProfileModal();
+      saveStateLocally();
+      pushToFirebase();
+      renderWeightCurve();
+    }
+
+    function collectAllWeightPoints() {
+      const points = [];
+      const dates = getSortedDatesAscending();
+      dates.forEach(d => {
+        const entries = getSortedEntriesAscending(appState.days[d]?.entries);
+        entries.forEach(e => {
+          const grams = parseWeightToGrams(e.weight);
+          if (grams) {
+            points.push({
+              id: e.id,
+              date: d,
+              time: e.time || "00:00",
+              grams,
+              note: e.note || "",
+              author: e.author || "",
+              createdAt: e.createdAt || 0
+            });
+          }
+        });
+      });
+      return points.sort((a, b) => {
+        if (a.date !== b.date) return a.date.localeCompare(b.date);
+        if (a.time !== b.time) return a.time.localeCompare(b.time);
+        return (a.createdAt || 0) - (b.createdAt || 0);
+      });
+    }
+
+    function formatWeeksAndDays(totalDays) {
+      const sign = totalDays < 0 ? "-" : "";
+      const absDays = Math.abs(Math.round(totalDays));
+      const w = Math.floor(absDays / 7);
+      const rem = absDays % 7;
+      return { weeks: w, days: rem, text: `${sign}${w} W + ${rem} T` };
+    }
+
+    function renderWeightCurve() {
+      const baby = appState.baby;
+      document.getElementById("curveBabyMeta").textContent =
+        `${baby.name} • Geb. ${formatDateDE(baby.birthDate)} (${baby.birthSswWeeks}+${baby.birthSswDays} SSW)`;
+
+      const points = collectAllWeightPoints();
+      const currentEl = document.getElementById("curveCurrentWeight");
+      const sinceBirthEl = document.getElementById("curveSinceBirth");
+      const avgGainEl = document.getElementById("curveAvgGain");
+      const avgWeekEl = document.getElementById("curveAvgWeek");
+      const corrAgeEl = document.getElementById("curveCorrAge");
+      const chronoAgeEl = document.getElementById("curveChronoAge");
+      const listEl = document.getElementById("weighHistoryList");
+
+      if (points.length === 0) {
+        currentEl.textContent = "—";
+        sinceBirthEl.textContent = "Noch kein Gewicht erfasst";
+        avgGainEl.textContent = "—";
+        avgWeekEl.textContent = "—";
+        corrAgeEl.textContent = "—";
+        chronoAgeEl.textContent = "—";
+        listEl.innerHTML = `<div class="weigh-row-card"><span style="color:var(--brown-muted); font-size:13px;">Noch keine Gewichtseinträge vorhanden. Tippe oben auf „+ Wiegen“.</span></div>`;
+        renderChartSvg([]);
+        return;
+      }
+
+      const first = points[0];
+      const latest = points[points.length - 1];
+      const diffSinceFirst = latest.grams - first.grams;
+
+      currentEl.textContent = formatGramsDE(latest.grams);
+      sinceBirthEl.textContent = `${diffSinceFirst >= 0 ? "+" : ""}${diffSinceFirst} g seit erstem Eintrag`;
+
+      const dFirst = new Date(first.date + "T00:00:00");
+      const dLatest = new Date(latest.date + "T00:00:00");
+      const spanDays = Math.max(1, (dLatest - dFirst) / 86400000);
+      const perDay = points.length > 1 ? Math.round(diffSinceFirst / spanDays) : 0;
+      const perWeek = Math.round(perDay * 7);
+
+      avgGainEl.textContent = `${perDay >= 0 ? "+" : ""}${perDay} g/Tag`;
+      avgWeekEl.textContent = `~${perWeek >= 0 ? "+" : ""}${perWeek} g / Woche`;
+
+      const birthObj = new Date(baby.birthDate + "T00:00:00");
+      const chronoDays = Math.max(0, Math.round((dLatest - birthObj) / 86400000));
+      const chronoFmt = formatWeeksAndDays(chronoDays);
+
+      const birthTotalGestDays = (Number(baby.birthSswWeeks) || 40) * 7 + (Number(baby.birthSswDays) || 0);
+      const corrTotalGestDays = birthTotalGestDays + chronoDays;
+      const corrW = Math.floor(corrTotalGestDays / 7);
+      const corrD = corrTotalGestDays % 7;
+
+      corrAgeEl.textContent = `${corrW}+${corrD} SSW`;
+      chronoAgeEl.textContent = chronoFmt.text;
+
+      // Render weigh history list (newest first or chronological - let's show newest first with clear date & gain)
+      listEl.innerHTML = "";
+      for (let i = points.length - 1; i >= 0; i--) {
+        const pt = points[i];
+        const prev = i > 0 ? points[i - 1] : null;
+        const delta = prev ? pt.grams - prev.grams : null;
+
+        const dPt = new Date(pt.date + "T00:00:00");
+        const ageDays = Math.max(0, Math.round((dPt - birthObj) / 86400000));
+        const ageFmt = formatWeeksAndDays(ageDays);
+        const sswAtPtW = Math.floor((birthTotalGestDays + ageDays) / 7);
+        const sswAtPtD = (birthTotalGestDays + ageDays) % 7;
+
+        const isBirth = i === 0 || /geburt/i.test(pt.note);
+        const badgeHtml = isBirth
+          ? `<span class="gain-pill birth">Geburt</span>`
+          : `<span class="gain-pill">${delta >= 0 ? "+" : ""}${delta} g</span>`;
+
+        const row = document.createElement("div");
+        row.className = "weigh-row-card";
+        row.innerHTML = `
+          <div class="weigh-row-left">
+            <div>
+              <strong>${escapeHtml(baby.name)} ${(pt.grams / 1000).toFixed(2).replace(".", ",")} kg</strong>
+              <span style="font-size:12px; color:var(--brown-muted); margin-left:6px;">${formatDateDE(pt.date)}</span>
+            </div>
+            <div class="sub">
+              ${ageFmt.text} • ${sswAtPtW}+${sswAtPtD} SSW • ${formatGramsDE(pt.grams)}
+              ${pt.author ? " • " + escapeHtml(pt.author) : ""}
+            </div>
+          </div>
+          <div class="weigh-row-right">
+            ${badgeHtml}
+          </div>
+        `;
+        listEl.appendChild(row);
+      }
+
+      renderChartSvg(points);
+    }
+
+    function renderChartSvg(points) {
+      const svg = document.getElementById("weightChartSvg");
+      const isWho = appState.curveMode === "who";
+      document.getElementById("chartUnitLabel").textContent = "(kg)";
+      document.getElementById("chartSubtitleLabel").textContent = isWho
+        ? "WHO-KURVE (0–12 MONATE)"
+        : "FENTON-PERZENTILEN (34–44 SSW)";
+
+      const width = 600;
+      const height = 230;
+      const padL = 42;
+      const padR = 16;
+      const padT = 16;
+      const padB = 28;
+      const plotW = width - padL - padR;
+      const plotH = height - padT - padB;
+
+      let minKg = 1.5;
+      let maxKg = 5.0;
+
+      if (points.length > 0) {
+        const valsKg = points.map(p => p.grams / 1000);
+        minKg = Math.floor((Math.min(...valsKg) - 0.3) * 2) / 2;
+        maxKg = Math.ceil((Math.max(...valsKg) + 0.4) * 2) / 2;
+        if (minKg < 0.5) minKg = 0.5;
+        if (maxKg - minKg < 1.5) maxKg = minKg + 1.5;
+      }
+
+      let svgContent = "";
+
+      // Horizontal grid lines & Y labels
+      const steps = 4;
+      for (let i = 0; i <= steps; i++) {
+        const frac = i / steps;
+        const val = maxKg - frac * (maxKg - minKg);
+        const y = padT + frac * plotH;
+        svgContent += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${width - padR}" y2="${y.toFixed(1)}" stroke="#efe4de" stroke-dasharray="4 4" stroke-width="1"/>`;
+        svgContent += `<text x="${padL - 7}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#8c7065" font-weight="600">${val.toFixed(1)}</text>`;
+      }
+
+      if (points.length === 0) {
+        svgContent += `<text x="${width / 2}" y="${height / 2}" text-anchor="middle" font-size="13" fill="#8c7065">Noch keine Datenpunkte</text>`;
+        svg.innerHTML = svgContent;
+        return;
+      }
+
+      const coords = points.map((pt, idx) => {
+        const x = points.length === 1
+          ? padL + plotW / 2
+          : padL + (idx / (points.length - 1)) * plotW;
+        const kg = pt.grams / 1000;
+        const y = padT + ((maxKg - kg) / (maxKg - minKg)) * plotH;
+        return { x, y, pt };
+      });
+
+      // Reference percentile guide lines
+      const pTop = coords.map(c => `${c.x.toFixed(1)},${Math.max(padT + 4, c.y - 16).toFixed(1)}`).join(" ");
+      const pBot = coords.map(c => `${c.x.toFixed(1)},${Math.min(padT + plotH - 4, c.y + 16).toFixed(1)}`).join(" ");
+      svgContent += `<polyline points="${pTop}" fill="none" stroke="#d8c8c0" stroke-dasharray="5 4" stroke-width="1.3"/>`;
+      svgContent += `<polyline points="${pBot}" fill="none" stroke="#d8c8c0" stroke-dasharray="5 4" stroke-width="1.3"/>`;
+
+      // Main weight line
+      const linePts = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+      svgContent += `<polyline points="${linePts}" fill="none" stroke="#222629" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+
+      coords.forEach((c, idx) => {
+        const isLast = idx === coords.length - 1;
+        svgContent += `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isLast ? 5.5 : 4}" fill="${isLast ? "#4d8b6f" : "#222629"}" stroke="#fff" stroke-width="1.5"/>`;
+        if (coords.length <= 8 || idx === 0 || isLast) {
+          svgContent += `<text x="${c.x.toFixed(1)}" y="${height - 8}" text-anchor="middle" font-size="10" fill="#8c7065" font-weight="600">${formatDateDE(c.pt.date).slice(0, 5)}</text>`;
+        }
+      });
+
+      svg.innerHTML = svgContent;
+    }
+
+    // New Day, User & Firebase Modals
     function openNewDayModal() {
       const dates = getSortedDatesAscending();
       let suggested = getTodayISO();
@@ -1849,11 +2514,15 @@
 
     function renderAll() {
       document.getElementById("dailyGoalInput").value = appState.dailyGoal;
+      document.getElementById("btnCurvePreterm").classList.toggle("active", appState.curveMode === "preterm");
+      document.getElementById("btnCurveWho").classList.toggle("active", appState.curveMode === "who");
       renderHeaderUser();
       renderDayTabs();
       renderActiveDayContent();
       if (currentView === "overview") {
         renderOverview();
+      } else if (currentView === "curve") {
+        renderWeightCurve();
       }
     }
 
@@ -1889,6 +2558,9 @@
           if (parsed && parsed.days) {
             appState.days = normalizeDaysObject(parsed.days);
             if (parsed.dailyGoal) appState.dailyGoal = Number(parsed.dailyGoal);
+            if (parsed.baby && typeof parsed.baby === "object") {
+              appState.baby = { ...appState.baby, ...parsed.baby };
+            }
             if (parsed.activeDate && appState.days[parsed.activeDate]) {
               appState.activeDate = parsed.activeDate;
             } else {
